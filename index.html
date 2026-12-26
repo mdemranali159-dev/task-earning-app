@@ -1,1565 +1,1664 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>TaskEarn Pro — Verified Rewards Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EarnMaster Pro - Quiz • Video • Refer Income</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          fontFamily: { sans: ['"Inter"', 'sans-serif'] },
           colors: {
-            royal: {
-              50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa',
-              500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a'
+            brand: {
+              blue: '#2563EB',
+              indigo: '#4F46E5',
+              emerald: '#10B981',
+              surface: '#F8FAFC',
             }
           }
         }
       }
-    };
+    }
   </script>
+
   <style>
-    html, body { background: #0b1220; }
-    body { font-family: 'Inter', sans-serif; color: #e2e8f0; -webkit-tap-highlight-color: transparent; }
-    .bg-video-container { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; }
-    .bg-video-container video { width: 100%; height: 100%; object-fit: cover; opacity: .22; filter: saturate(1.1) blur(1px); }
-    .bg-video-gradient { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(11,18,32,.55), rgba(16,185,129,.08)); }
-    .app-card { background: rgba(15,23,42,.92); backdrop-filter: blur(8px); border: 1px solid rgba(51,65,85,.7); box-shadow: 0 6px 24px -6px rgba(0,0,0,.55); }
-    .field { width: 100%; border-radius: 1rem; border: 1px solid #334155; background: rgba(30,41,59,.8); padding: .75rem 1rem; font-size: .875rem; color: #f1f5f9; transition: .15s; }
-    .field::placeholder { color: #64748b; }
-    .field:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.55); background: #1e293b; }
-    .field-sm { border-radius: .75rem; padding: .5rem .75rem; }
-    .view { animation: fadeIn .22s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    pre.sql { max-height: 18rem; overflow: auto; white-space: pre; font-size: 11px; line-height: 1.5; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    @media (min-width: 640px) {
+      body {
+        background-color: #F1F5F9;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 16px 0;
+      }
+      #app-shell {
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.14);
+        border: 1px solid #E2E8F0;
+        border-radius: 28px;
+        min-height: calc(100vh - 32px);
+      }
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #F1F5F9;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      border-radius: 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .soft-card:active { transform: scale(0.988); }
+    @keyframes coinPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    }
+    .coin-pulse { animation: coinPulse 2.4s infinite; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-pane { animation: fadeSlideUp 0.24s ease-out; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .ad-slot-wrapper {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-white text-slate-900">
 
-  <!-- Optional looping background video -->
-  <div id="bgVideoLayer" class="bg-video-container hidden">
-    <video id="bgVideo" muted loop playsinline></video>
-    <div class="bg-video-gradient"></div>
-  </div>
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="app-shell" class="relative w-full max-w-[440px] min-h-screen bg-white flex flex-col overflow-hidden">
 
-  <!-- Toasts -->
-  <div id="toasts" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
+    <!-- ==================== AUTH SCREEN (LOGIN / SIGN UP) ==================== -->
+    <div id="auth-screen" class="absolute inset-0 z-50 bg-white flex flex-col overflow-y-auto no-scrollbar p-6">
+      <div class="my-auto space-y-6">
+        <!-- Brand Header -->
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-blue-500/25 coin-pulse">
+            <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.2)" />
+              <path d="M8 12h8M12 8v8" />
+            </svg>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">EarnMaster Pro</h1>
+          <p class="text-xs font-medium text-slate-500">Quiz • Video • Refer Income Platform</p>
+          <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Connecting Cloud...
+          </span>
+        </div>
 
-  <div id="shell" class="w-full max-w-2xl mx-auto flex-1 flex flex-col pb-28">
+        <!-- Auth Tabs -->
+        <div class="bg-slate-100 p-1.5 rounded-2xl flex gap-1">
+          <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-bold rounded-xl bg-white text-blue-600 shadow-sm transition">
+            Login
+          </button>
+          <button id="auth-tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition">
+            Sign Up
+          </button>
+        </div>
 
-    <!-- ===================== HEADER ===================== -->
-    <header class="sticky top-0 z-40 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-700 text-white shadow-lg shadow-black/40 rounded-b-3xl px-3 py-3 sm:px-5">
-      <div class="flex items-center gap-2">
-        <button id="backBtn" onclick="goBack()" aria-label="Back" class="hidden w-10 h-10 shrink-0 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 items-center justify-center transition active:scale-95">
-          <i class="fa-solid fa-arrow-left"></i>
+        <!-- LOGIN FORM -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email or Phone Number</label>
+            <input id="login-email" type="text" required placeholder="tanvir@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none transition" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-blue-600/20 transition active:scale-95">
+            Sign In to Dashboard
+          </button>
+
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-center space-y-1">
+            <p class="text-[11px] font-semibold text-blue-700">Demo Account Credentials</p>
+            <p class="text-[11px] text-slate-600 font-mono">tanvir@example.com / 123456</p>
+            <button type="button" onclick="quickDemoLogin()" class="mt-1 text-[11px] font-bold text-blue-600 underline">
+              One-Click Demo Login
+            </button>
+          </div>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+            <input id="signup-name" type="text" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+              <input id="signup-email" type="email" required placeholder="you@email.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Phone</label>
+              <input id="signup-phone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-emerald-700 mb-1">Referral Code (Optional)</label>
+            <input id="signup-refcode" type="text" placeholder="e.g. REF-1024" class="w-full px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/50 text-sm uppercase font-semibold focus:bg-white focus:border-emerald-500 focus:outline-none" />
+            <p class="text-[10px] text-slate-500 mt-1">Enter a friend's code to get a ৳20 welcome bonus!</p>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition active:scale-95">
+            Create Free Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== TOP APP HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.2)" />
+            <path d="M8 12h8M12 8v8" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-[15px] font-extrabold leading-tight text-slate-900 tracking-tight flex items-center gap-1.5">
+            EarnMaster Pro
+            <span id="header-sync-dot" title="Cloud Sync Status" class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </h1>
+          <p class="text-[11px] font-medium text-slate-500">Quiz • Video • Refer Income</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="syncFromCloud(true)" title="Sync with Supabase" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition">
+          <i id="sync-icon" class="fa-solid fa-rotate"></i>
         </button>
-
-        <div class="flex items-center gap-2.5 min-w-0 flex-1">
-          <div id="hAvatarWrap" class="relative shrink-0">
-            <img id="hAvatar" alt="Avatar" class="w-11 h-11 rounded-2xl object-cover border-2 border-white/40 shadow" />
-            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-royal-900 rounded-full"></span>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 id="hTitle" class="font-bold text-sm sm:text-base truncate">User</h1>
-              <button id="dbBadge" onclick="badgeClick()" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0">DEMO</button>
-            </div>
-            <p id="hSub" class="text-[11px] text-blue-100/90 flex items-center gap-1 truncate">
-              <i class="fa-solid fa-shield-halved text-emerald-400"></i><span id="hSubText">Verified Task Platform</span>
-            </p>
-          </div>
-        </div>
-
-        <div id="hRight" class="flex items-center gap-1.5 shrink-0">
-          <button onclick="navTab('wallet')" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 transition px-2.5 py-1.5 rounded-2xl border border-white/20">
-            <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center shadow-sm"><i class="fa-solid fa-coins text-[11px] text-white"></i></div>
-            <div class="text-left leading-tight">
-              <div class="text-[9px] text-blue-100 uppercase tracking-wider font-medium">Balance</div>
-              <div id="hBalance" class="text-sm font-extrabold text-white">0</div>
-            </div>
-          </button>
-          <button onclick="openPin()" title="Admin Panel" class="w-10 h-10 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition active:scale-95">
-            <i class="fa-solid fa-lock text-sm text-blue-100"></i>
-          </button>
-        </div>
+        <button onclick="switchTab('wallet')" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-full transition">
+          <span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center">৳</span>
+          <span id="header-balance" class="text-sm font-extrabold text-emerald-700">0.00</span>
+        </button>
       </div>
     </header>
 
-    <main class="px-4 sm:px-6 pt-5 flex-1">
+    <!-- ==================== SCROLLABLE MAIN CONTENT ==================== -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
 
-      <!-- ===================== HOME / TASKS ===================== -->
-      <section id="view-home" class="view space-y-5">
-        <div id="homeAlert"></div>
+      <!-- TOP 320x50 ADSTERRA BANNER AD SLOT -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-1.5 ad-slot-wrapper">
+        <div id="top-adsterra-banner">
+          <script type="text/javascript">
+            atOptions = {
+              'key' : '954742eb2fb21278935a469461dde2d8',
+              'format' : 'iframe',
+              'height' : 50,
+              'width' : 320,
+              'params' : {}
+            };
+          </script>
+          <script type="text/javascript" data-cfasync="false" src="https://bicea.org/22/954742eb2fb21278935a469461dde2d8"></script>
+        </div>
+      </div>
 
-        <div class="rounded-3xl bg-gradient-to-br from-royal-700 via-royal-800 to-royal-900 text-white p-5 shadow-lg relative overflow-hidden border border-white/10">
-          <div class="absolute -right-8 -top-8 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl"></div>
-          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+      <section id="tab-home" class="tab-pane space-y-4">
+
+        <!-- Hero Balance Card -->
+        <div class="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 p-5 text-white shadow-lg shadow-blue-600/20">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-2xl"></div>
+          <div class="absolute -left-6 -bottom-10 w-32 h-32 bg-emerald-400/20 rounded-full blur-2xl"></div>
+
+          <div class="relative flex items-start justify-between">
             <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full">
-                <i class="fa-solid fa-bolt"></i> Anti-Cheat Active
-              </span>
-              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Complete Verified Tasks</h2>
-              <p class="text-xs sm:text-sm text-blue-100/90 mt-1 max-w-md">
-                Tap <strong>Start Task</strong> to open the mission link, wait for the countdown to finish, then tap <strong>Verify &amp; Claim</strong>.
+              <p class="text-xs font-medium text-blue-100 flex items-center gap-1.5">
+                <i class="fa-solid fa-wallet text-emerald-300"></i> Available Balance
               </p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 shrink-0">
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3.5 py-2.5 text-center">
-                <div id="statDone" class="text-lg font-extrabold text-emerald-300">0</div>
-                <div class="text-[10px] text-blue-100 uppercase font-medium">Verified</div>
+              <div class="mt-1 flex items-baseline gap-1">
+                <span class="text-2xl font-bold text-emerald-300">৳</span>
+                <span id="home-balance" class="text-4xl font-black tracking-tight">0.00</span>
               </div>
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3.5 py-2.5 text-center">
-                <div id="statAvail" class="text-lg font-extrabold text-white">0</div>
-                <div class="text-[10px] text-blue-100 uppercase font-medium">Available</div>
-              </div>
+              <p class="mt-1 text-[11px] text-blue-100">Welcome back, <span id="home-username" class="font-bold text-white">User</span></p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur border border-white/20 flex items-center justify-center">
+              <i class="fa-solid fa-coins text-xl text-amber-300"></i>
             </div>
           </div>
-        </div>
 
-        <div class="app-card rounded-2xl p-3.5 flex items-start gap-3 border-l-4 border-l-emerald-500">
-          <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved text-sm"></i></div>
-          <div class="text-xs text-slate-400 leading-relaxed">
-            <span class="font-bold text-slate-200">Strict Verification Rule:</span>
-            Open the destination link and wait for the countdown to reach <code class="bg-slate-800 px-1 py-0.5 rounded text-[11px] text-slate-300">00:00</code>. The elapsed time is checked before any reward is credited, and double-claiming is blocked.
+          <div class="relative mt-5 flex items-center gap-2.5">
+            <button id="checkin-btn" onclick="handleDailyCheckIn()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-95">
+              <i class="fa-solid fa-calendar-check"></i> Daily Check-in (+৳5)
+            </button>
+            <button onclick="switchTab('wallet')" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> Withdraw
+            </button>
           </div>
         </div>
 
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-100 text-base flex items-center gap-2"><i class="fa-solid fa-list-check text-royal-400"></i> Active Missions</h3>
-            <span class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">1,000 pts = 100 BDT</span>
-          </div>
-          <div id="tasksList" class="space-y-3.5"></div>
-        </div>
-      </section>
-
-      <!-- ===================== REFER ===================== -->
-      <section id="view-refer" class="view hidden space-y-5">
-        <div class="rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 shadow-lg">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-users"></i></div>
-            <div>
-              <h2 class="text-xl font-extrabold">Invite &amp; Earn Bonus</h2>
-              <p class="text-xs sm:text-sm text-emerald-50 mt-0.5">Earn <strong class="text-white">+50 pts</strong> for every friend who joins and completes at least 1 verified task.</p>
+        <!-- Download App (ZIP) Banner -->
+        <a href="https://drive.google.com/file/d/1Txbzhz-zVO7WxSA7zu7UOwkkk8Vmaopv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="soft-card p-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex items-center justify-between gap-3 hover:opacity-95 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-download text-lg"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate">Download EarnMaster App</p>
+              <p class="text-[10px] text-emerald-100 truncate">Official ZIP Package (Google Drive)</p>
             </div>
           </div>
-        </div>
+          <span class="bg-white text-emerald-700 text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0">Download</span>
+        </a>
 
-        <div class="grid grid-cols-2 gap-3.5">
-          <div class="app-card rounded-2xl p-4 text-center">
-            <div class="w-9 h-9 rounded-xl bg-royal-600/20 text-royal-300 flex items-center justify-center mx-auto mb-2"><i class="fa-solid fa-user-plus"></i></div>
-            <div id="refCount" class="text-2xl font-extrabold text-slate-100">0</div>
-            <div class="text-xs text-slate-400 font-medium">Total Referrals</div>
+        <!-- 4 DISTINCT DASHBOARD CARDS -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-0.5">
+            <h2 class="text-sm font-extrabold text-slate-900">Dashboard Overview</h2>
+            <span id="dashboard-sync-pill" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Supabase Sync</span>
           </div>
-          <div class="app-card rounded-2xl p-4 text-center">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-2"><i class="fa-solid fa-sack-dollar"></i></div>
-            <div id="refBonus" class="text-2xl font-extrabold text-emerald-400">0 <span class="text-xs font-semibold">pts</span></div>
-            <div class="text-xs text-slate-400 font-medium">Referral Bonus</div>
-          </div>
-        </div>
 
-        <div class="app-card rounded-3xl p-5 space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Your Referral Code</label>
-            <div class="flex items-center gap-2">
-              <input id="refCode" type="text" readonly class="field font-mono font-bold text-royal-300" />
-              <button onclick="copyText($('refCode').value,'Referral code copied!')" class="shrink-0 bg-royal-700 hover:bg-royal-600 text-white font-semibold text-sm px-4 py-3 rounded-2xl transition active:scale-95 flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy</button>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Your Referral Link</label>
-            <div class="flex items-center gap-2">
-              <input id="refLink" type="text" readonly class="field text-xs truncate" />
-              <button onclick="copyText($('refLink').value,'Referral link copied!')" class="shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-4 py-3 rounded-2xl transition active:scale-95 flex items-center gap-1.5"><i class="fa-solid fa-link"></i> Copy</button>
-            </div>
-          </div>
-          <button onclick="shareRef()" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-sm py-3 rounded-2xl transition active:scale-[0.98] flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes"></i> Share Invite</button>
-          <div class="bg-royal-600/10 border border-royal-500/25 rounded-2xl p-3.5 text-xs text-royal-200 flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-info mt-0.5 text-royal-400"></i>
-            <div><strong>Anti-Fraud Tracking:</strong> The bonus is credited to the referrer only after the invited user completes their first verified task. Signing up alone earns nothing.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== WALLET ===================== -->
-      <section id="view-wallet" class="view hidden space-y-5">
-        <div class="rounded-3xl bg-gradient-to-br from-royal-900 to-royal-700 text-white p-6 shadow-lg flex items-center justify-between border border-white/10">
-          <div>
-            <p class="text-xs text-blue-100 uppercase tracking-wider font-semibold">Available Balance</p>
-            <h2 id="wBalance" class="text-3xl font-extrabold mt-1">0 <span class="text-base font-semibold text-emerald-300">pts</span></h2>
-            <p id="wBdt" class="text-xs text-emerald-200 font-medium mt-1">≈ 0.00 BDT</p>
-          </div>
-          <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center"><i class="fa-solid fa-wallet text-2xl text-emerald-300"></i></div>
-        </div>
-
-        <div class="app-card rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div class="text-xs text-slate-400">
-            <div class="font-bold text-slate-200">Official Payout Rate &amp; Note</div>
-            <div>Minimum withdrawal: <strong class="text-slate-200">500 pts (50 BDT)</strong>. Processed within 24h via bKash / Nagad.</div>
-          </div>
-          <button onclick="copyText('Min withdraw: 500 pts (50 BDT). Supported: bKash & Nagad.','Payment instructions copied!')" class="shrink-0 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition"><i class="fa-regular fa-copy mr-1"></i>Copy Info</button>
-        </div>
-
-        <form onsubmit="handleWithdraw(event)" class="app-card rounded-3xl p-5 space-y-4">
-          <h3 class="font-bold text-slate-100 text-base flex items-center gap-2"><i class="fa-solid fa-paper-plane text-royal-400"></i> Request Withdrawal</h3>
           <div class="grid grid-cols-2 gap-3">
-            <label class="cursor-pointer">
-              <input type="radio" name="payMethod" value="bKash" checked class="peer sr-only" />
-              <div class="rounded-2xl border-2 border-slate-700 peer-checked:border-pink-500 peer-checked:bg-pink-500/10 p-3 text-center transition">
-                <div class="font-extrabold text-pink-400 text-sm">bKash</div><div class="text-[11px] text-slate-500">Personal</div>
+            <!-- Card 1: Total Referrals -->
+            <div class="soft-card p-3.5 flex flex-col justify-between min-h-[112px]">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Refers</span>
               </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="payMethod" value="Nagad" class="peer sr-only" />
-              <div class="rounded-2xl border-2 border-slate-700 peer-checked:border-orange-500 peer-checked:bg-orange-500/10 p-3 text-center transition">
-                <div class="font-extrabold text-orange-400 text-sm">Nagad</div><div class="text-[11px] text-slate-500">Personal</div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Total Referrals</p>
+                <p class="text-2xl font-black text-slate-900 mt-0.5"><span id="card-total-refers">0</span></p>
               </div>
-            </label>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Account Number (11 digits)</label>
-            <input id="wdAccount" type="tel" required placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" class="field" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Amount (Points, Min 500)</label>
-            <input id="wdAmount" type="number" required min="500" step="10" placeholder="e.g., 500" class="field" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl shadow-md shadow-emerald-500/20 transition active:scale-[0.98] flex items-center justify-center gap-2"><i class="fa-solid fa-check-circle"></i> Submit Withdrawal Request</button>
-        </form>
+            </div>
 
-        <div class="app-card rounded-3xl p-5 space-y-3">
-          <h3 class="font-bold text-slate-100 text-sm flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-royal-400"></i> Withdrawal History</h3>
-          <div id="wdHistory" class="space-y-2.5"></div>
+            <!-- Card 2: Referral Earnings -->
+            <div class="soft-card p-3.5 flex flex-col justify-between min-h-[112px]">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Earned</span>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Referral Earnings</p>
+                <p class="text-2xl font-black text-emerald-600 mt-0.5">৳<span id="card-refer-earning">0</span></p>
+              </div>
+            </div>
+
+            <!-- Card 3: Task & Coding Logs -->
+            <div onclick="openCodeModal()" class="soft-card p-3.5 flex flex-col justify-between min-h-[112px] cursor-pointer hover:border-purple-200">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">Logs</span>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Task &amp; Coding Logs</p>
+                <p class="text-xs font-bold text-purple-700 mt-1 flex items-center gap-1">
+                  <span id="card-log-count">0</span> Events • View Link <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 4: Wallet Summary -->
+            <div onclick="switchTab('wallet')" class="soft-card p-3.5 flex flex-col justify-between min-h-[112px] cursor-pointer hover:border-blue-200">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
+                  <i class="fa-solid fa-vault"></i>
+                </div>
+                <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">Min ৳<span id="card-min-w-badge">500</span></span>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500">Wallet Summary</p>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                  <div id="home-wallet-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all" style="width: 10%;"></div>
+                </div>
+                <p class="text-[10px] font-bold text-slate-600 mt-1"><span id="home-wallet-pct">0</span>% to cashout</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
 
-      <!-- ===================== PROFILE ===================== -->
-      <section id="view-profile" class="view hidden space-y-5">
-        <div class="app-card rounded-3xl p-5 flex flex-col items-center text-center space-y-3">
-          <img id="pAvatar" alt="Profile Avatar" class="w-24 h-24 rounded-3xl object-cover border-4 border-royal-800 shadow-md" />
-          <div>
-            <h2 id="pName" class="text-xl font-extrabold text-slate-100">User</h2>
-            <p id="pId" class="text-xs font-mono text-slate-500 mt-0.5">ID: —</p>
-          </div>
-        </div>
-
-        <form onsubmit="handleProfileSave(event)" class="app-card rounded-3xl p-5 space-y-4">
-          <h3 class="font-bold text-slate-100 text-base flex items-center gap-2"><i class="fa-solid fa-user-pen text-royal-400"></i> Profile &amp; Appearance</h3>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Display Name</label>
-            <input id="pNameInput" type="text" required maxlength="40" class="field" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Avatar Image URL (optional)</label>
-            <input id="pAvatarInput" type="url" placeholder="https://..." class="field" />
-          </div>
-          <div class="flex items-center justify-between bg-slate-800/60 border border-slate-700 rounded-2xl p-3.5">
+        <!-- Referral Share Card -->
+        <div class="soft-card p-4 border-blue-100 bg-gradient-to-br from-blue-50/60 to-white space-y-2.5">
+          <div class="flex items-center justify-between">
             <div>
-              <div class="text-sm font-bold text-slate-100">Ambient Background Video</div>
-              <div class="text-[11px] text-slate-400">Subtle looping blue motion layer</div>
+              <h3 class="text-sm font-extrabold text-slate-900">Invite Friends &amp; Earn</h3>
+              <p class="text-[11px] text-slate-500">Earn <span id="home-refer-bonus-label" class="font-bold text-emerald-600">৳50</span> per friend who signs up with your code.</p>
             </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input id="bgToggle" type="checkbox" onchange="toggleBg(this.checked)" class="sr-only peer" />
-              <div class="w-11 h-6 bg-slate-600 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-royal-600"></div>
-            </label>
-          </div>
-          <button type="submit" class="w-full bg-royal-700 hover:bg-royal-600 text-white font-bold py-3.5 rounded-2xl shadow-md transition active:scale-[0.98]">Save Profile Settings</button>
-        </form>
-      </section>
-
-      <!-- ===================== ADMIN PANEL ===================== -->
-      <section id="view-admin" class="view hidden space-y-4">
-        <div id="adminBody" class="space-y-4"></div>
-      </section>
-
-      <!-- ===================== SUPABASE SETUP ===================== -->
-      <section id="view-setup" class="view hidden space-y-5">
-        <div class="rounded-3xl bg-gradient-to-br from-royal-700 via-royal-800 to-royal-900 text-white p-5 shadow-lg relative overflow-hidden border border-white/10">
-          <div class="absolute -right-8 -top-8 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl"></div>
-          <div class="relative z-10 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-database"></i></div>
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">Connect your database</h2>
-              <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">Paste your Supabase Project URL &amp; Anon Key to go live, or continue in Demo Mode.</p>
+            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+              <i class="fa-solid fa-gift"></i>
             </div>
           </div>
+
+          <div class="flex items-center gap-2">
+            <div class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-slate-400">CODE:</span>
+              <span id="referral-code-display" class="text-sm font-black text-blue-600 tracking-wider">REF-1024</span>
+            </div>
+            <button onclick="copyReferralCode()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-relaxed">
+            <strong>How it works:</strong> Share your Referral Code. When a friend creates a new account using your code on the Sign Up screen, your Referral Count increases and you instantly receive the referral bonus!
+          </p>
         </div>
 
-        <div id="setupStatus"></div>
-
-        <div class="app-card rounded-3xl p-5 space-y-4">
-          <h3 class="font-bold text-slate-100 text-base flex items-center gap-2"><i class="fa-solid fa-plug text-royal-400"></i> Supabase Configuration</h3>
-          <div id="setupHard" class="hidden text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3">
-            The connection is set in <code>SUPABASE_CONFIG</code> inside the file. Edit it there to change the database.
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Project URL</label>
-            <input id="sbUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://xxxxxxxx.supabase.co" class="field" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Anon (public) Key</label>
-            <input id="sbKey" type="text" autocomplete="off" spellcheck="false" placeholder="eyJhbGciOi… or sb_publishable_…" class="field font-mono text-xs" />
-          </div>
-          <div id="setupResult"></div>
-          <div class="space-y-2.5">
-            <button id="btnConnect" onclick="connectSupabase()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl shadow-md shadow-emerald-500/20 transition active:scale-[0.98] flex items-center justify-center gap-2"><i class="fa-solid fa-bolt"></i> Connect &amp; Test</button>
-            <button id="btnRetest" onclick="retryInit()" class="hidden w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold py-3 rounded-2xl transition active:scale-[0.98]"><i class="fa-solid fa-rotate mr-1.5"></i> Re-test Connection</button>
-            <button id="btnDemo" onclick="useDemo()" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold py-3 rounded-2xl transition active:scale-[0.98]">Continue in Demo Mode</button>
-            <button id="btnDisconnect" onclick="disconnectSupabase()" class="hidden w-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-semibold py-3 rounded-2xl transition active:scale-[0.98]">Disconnect &amp; return to Demo Mode</button>
-          </div>
-        </div>
-
-        <div class="app-card rounded-3xl p-5 space-y-3">
-          <h3 class="font-bold text-slate-100 text-sm flex items-center gap-2"><i class="fa-solid fa-list-ol text-royal-400"></i> How to set up</h3>
-          <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
-            <li>Create a free project at <span class="text-slate-200">supabase.com</span>.</li>
-            <li>Open <span class="text-slate-200">SQL Editor</span>, paste the script below and press <strong class="text-slate-200">Run</strong> (once).</li>
-            <li>Open <span class="text-slate-200">Project Settings → API</span> and copy the <strong class="text-slate-200">Project URL</strong> and the <strong class="text-slate-200">anon public</strong> key.</li>
-            <li>Paste them above and press <strong class="text-slate-200">Connect &amp; Test</strong>.</li>
-            <li>Default Admin PIN is <strong class="text-slate-200">1234</strong>. Change it from Admin → Settings right away.</li>
-          </ol>
-          <details class="rounded-2xl border border-slate-700 bg-slate-950/60">
-            <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 flex items-center justify-between">
-              <span><i class="fa-solid fa-code mr-2 text-royal-400"></i>SQL setup script</span><i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
-            </summary>
-            <div class="px-4 pb-4 space-y-3">
-              <button onclick="copyText($('sqlSource').textContent.trim(),'SQL copied! Paste it in Supabase SQL Editor.')" class="w-full bg-royal-700 hover:bg-royal-600 text-white font-semibold text-sm py-2.5 rounded-xl transition"><i class="fa-regular fa-copy mr-1.5"></i> Copy SQL</button>
-              <pre id="sqlPreview" class="sql rounded-xl bg-slate-950 border border-slate-800 p-3 text-slate-300"></pre>
-            </div>
-          </details>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- ===================== BOTTOM NAV ===================== -->
-  <nav id="bottomNav" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]" style="padding-bottom: env(safe-area-inset-bottom);">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 py-2">
-      <button onclick="navTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl transition"><i class="fa-solid fa-house text-base"></i><span class="text-[11px]">Tasks</span></button>
-      <button onclick="navTab('refer')" data-tab="refer" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl transition"><i class="fa-solid fa-users text-base"></i><span class="text-[11px]">Refer</span></button>
-      <button onclick="navTab('wallet')" data-tab="wallet" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl transition"><i class="fa-solid fa-wallet text-base"></i><span class="text-[11px]">Wallet</span></button>
-      <button onclick="navTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl transition"><i class="fa-solid fa-user text-base"></i><span class="text-[11px]">Profile</span></button>
-    </div>
-  </nav>
-
-  <!-- ===================== ADMIN PIN MODAL ===================== -->
-  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-100 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-royal-400"></i> Admin Access</h3>
-        <button onclick="closePin()" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p class="text-xs text-slate-400">Enter your Admin PIN to manage tasks, users and withdrawals.</p>
-      <form onsubmit="verifyPin(event)" class="space-y-3">
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" class="field text-center tracking-[0.5em] font-extrabold text-2xl py-3.5" />
-        <button type="submit" class="w-full bg-royal-700 hover:bg-royal-600 text-white font-bold py-3 rounded-2xl transition">Unlock Admin Panel</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- SQL source (shown in setup page, copyable, also exported to supabase_setup.sql) -->
-  <script type="text/plain" id="sqlSource">
--- =====================================================================
--- TaskEarn Pro — Supabase setup. Run ONCE in: Supabase > SQL Editor
--- =====================================================================
-
-create table if not exists public.users (
-  id text primary key,
-  name text not null default 'New User',
-  avatar text,
-  balance integer not null default 0 check (balance >= 0),
-  referral_code text not null unique,
-  referred_by text,
-  referrals integer not null default 0,
-  referral_bonus integer not null default 0,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.tasks (
-  id text primary key,
-  title text not null,
-  url text not null,
-  reward integer not null check (reward > 0),
-  seconds integer not null check (seconds >= 5),
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.completions (
-  user_id text not null references public.users(id) on delete cascade,
-  task_id text not null references public.tasks(id) on delete cascade,
-  created_at timestamptz not null default now(),
-  primary key (user_id, task_id)
-);
-
-create table if not exists public.task_starts (
-  user_id text not null references public.users(id) on delete cascade,
-  task_id text not null references public.tasks(id) on delete cascade,
-  started_at timestamptz not null default now(),
-  primary key (user_id, task_id)
-);
-
-create table if not exists public.withdrawals (
-  id text primary key,
-  user_id text not null references public.users(id) on delete cascade,
-  method text not null,
-  account text not null,
-  amount integer not null,
-  status text not null default 'Pending',
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.taskearn_settings (
-  key text primary key,
-  value text not null
-);
-insert into public.taskearn_settings(key, value) values ('admin_pin', '1234') on conflict (key) do nothing;
-
-insert into public.tasks (id, title, url, reward, seconds)
-select * from (values
-  ('task-1', 'Explore Partner Offer & Stay 15s', 'https://example.com', 50, 15),
-  ('task-2', 'Visit Sponsored Tech Article', 'https://wikipedia.org', 80, 20),
-  ('task-3', 'Check Daily Reward Mission Link', 'https://google.com', 120, 25)
-) as v(id, title, url, reward, seconds)
-where not exists (select 1 from public.tasks);
-
--- ---------- Row Level Security: only tasks are readable directly ----------
-alter table public.users enable row level security;
-alter table public.tasks enable row level security;
-alter table public.completions enable row level security;
-alter table public.task_starts enable row level security;
-alter table public.withdrawals enable row level security;
-alter table public.taskearn_settings enable row level security;
-
-revoke all on table public.users, public.completions, public.task_starts, public.withdrawals, public.taskearn_settings from anon, authenticated;
-grant select on public.tasks to anon, authenticated;
-drop policy if exists "tasks_public_read" on public.tasks;
-create policy "tasks_public_read" on public.tasks for select using (true);
-
--- ---------- Internal helper ----------
-create or replace function public._admin_ok(p_pin text) returns boolean
-language sql security definer set search_path = public as $$
-  select exists (select 1 from public.taskearn_settings where key = 'admin_pin' and value = p_pin);
-$$;
-revoke execute on function public._admin_ok(text) from public, anon, authenticated;
-
--- ---------- User functions ----------
-create or replace function public.get_me(p_user_id text) returns json
-language plpgsql security definer set search_path = public as $$
-declare u public.users;
-begin
-  select * into u from public.users where id = p_user_id;
-  if not found then return null; end if;
-  return json_build_object(
-    'user', json_build_object('id', u.id, 'name', u.name, 'avatar', u.avatar, 'balance', u.balance,
-                              'referral_code', u.referral_code, 'referrals', u.referrals, 'referral_bonus', u.referral_bonus),
-    'completed', coalesce((select json_agg(task_id) from public.completions where user_id = u.id), '[]'::json),
-    'withdrawals', coalesce((select json_agg(json_build_object('id', w.id, 'method', w.method, 'account', w.account,
-                              'amount', w.amount, 'status', w.status, 'date', to_char(w.created_at, 'YYYY-MM-DD')) order by w.created_at desc)
-                             from public.withdrawals w where w.user_id = u.id), '[]'::json)
-  );
-end $$;
-
-create or replace function public.register_user(p_id text, p_name text, p_avatar text, p_code text, p_ref text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if p_id is null or length(p_id) < 6 or length(p_id) > 64 then raise exception 'Invalid user id'; end if;
-  if p_code is null or length(p_code) < 4 or length(p_code) > 20 then raise exception 'Invalid referral code'; end if;
-  insert into public.users (id, name, avatar, referral_code, referred_by)
-  values (p_id, left(coalesce(nullif(trim(p_name), ''), 'New User'), 40), nullif(trim(p_avatar), ''), p_code,
-          (select referral_code from public.users where referral_code = p_ref and referral_code <> p_code))
-  on conflict (id) do nothing;
-  return public.get_me(p_id);
-end $$;
-
-create or replace function public.update_profile(p_user_id text, p_name text, p_avatar text) returns void
-language sql security definer set search_path = public as $$
-  update public.users
-     set name = left(coalesce(nullif(trim(p_name), ''), name), 40),
-         avatar = nullif(trim(p_avatar), '')
-   where id = p_user_id;
-$$;
-
-create or replace function public.start_task(p_user_id text, p_task_id text) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if exists (select 1 from public.completions where user_id = p_user_id and task_id = p_task_id) then return; end if;
-  insert into public.task_starts (user_id, task_id, started_at) values (p_user_id, p_task_id, now())
-  on conflict (user_id, task_id) do update set started_at = now();
-end $$;
-
-create or replace function public.claim_task(p_user_id text, p_task_id text) returns json
-language plpgsql security definer set search_path = public as $$
-declare t public.tasks; u public.users; st timestamptz; elapsed numeric; bal integer;
-begin
-  select * into t from public.tasks where id = p_task_id;
-  if not found then return json_build_object('verified', false, 'reason', 'Task not found.'); end if;
-  select * into u from public.users where id = p_user_id for update;
-  if not found then return json_build_object('verified', false, 'reason', 'User not found.'); end if;
-  if exists (select 1 from public.completions where user_id = p_user_id and task_id = p_task_id) then
-    return json_build_object('verified', false, 'reason', 'You have already claimed this task.');
-  end if;
-  select started_at into st from public.task_starts where user_id = p_user_id and task_id = p_task_id;
-  if st is null then return json_build_object('verified', false, 'reason', 'Start the task first.'); end if;
-  elapsed := extract(epoch from (clock_timestamp() - st));
-  if elapsed < t.seconds then
-    return json_build_object('verified', false, 'reason', 'Timer incomplete! Please wait ' || ceil(t.seconds - elapsed)::int || 's more.');
-  end if;
-  insert into public.completions (user_id, task_id) values (p_user_id, p_task_id);
-  update public.users set balance = balance + t.reward where id = p_user_id returning balance into bal;
-  delete from public.task_starts where user_id = p_user_id and task_id = p_task_id;
-  -- referral bonus: only after the invited user's FIRST verified task
-  if u.referred_by is not null and (select count(*) from public.completions where user_id = p_user_id) = 1 then
-    update public.users
-       set balance = balance + 50, referrals = referrals + 1, referral_bonus = referral_bonus + 50
-     where referral_code = u.referred_by;
-  end if;
-  return json_build_object('verified', true, 'reason', '', 'balance', bal);
-end $$;
-
-create or replace function public.request_withdrawal(p_user_id text, p_method text, p_account text, p_amount integer) returns json
-language plpgsql security definer set search_path = public as $$
-declare wid text;
-begin
-  if p_method not in ('bKash', 'Nagad') then return json_build_object('ok', false, 'reason', 'Invalid payment method.'); end if;
-  if p_account !~ '^01[3-9][0-9]{8}$' then return json_build_object('ok', false, 'reason', 'Invalid account number.'); end if;
-  if p_amount is null or p_amount < 500 then return json_build_object('ok', false, 'reason', 'Minimum withdrawal is 500 pts.'); end if;
-  perform 1 from public.users where id = p_user_id for update;
-  if not found then return json_build_object('ok', false, 'reason', 'User not found.'); end if;
-  update public.users set balance = balance - p_amount where id = p_user_id and balance >= p_amount;
-  if not found then return json_build_object('ok', false, 'reason', 'Insufficient balance.'); end if;
-  wid := 'WD-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 6));
-  insert into public.withdrawals (id, user_id, method, account, amount) values (wid, p_user_id, p_method, p_account, p_amount);
-  return json_build_object('ok', true, 'id', wid);
-end $$;
-
--- ---------- Admin functions (all require the admin PIN) ----------
-create or replace function public.admin_verify(p_pin text) returns boolean
-language sql security definer set search_path = public as $$
-  select public._admin_ok(p_pin);
-$$;
-
-create or replace function public.admin_list_users(p_pin text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  return coalesce((select json_agg(x) from (
-    select id, name, balance, referrals, referral_code from public.users order by created_at desc limit 200
-  ) x), '[]'::json);
-end $$;
-
-create or replace function public.admin_list_withdrawals(p_pin text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  return coalesce((select json_agg(x) from (
-    select w.id, w.user_id, u.name as user_name, w.method, w.account, w.amount, w.status,
-           to_char(w.created_at, 'YYYY-MM-DD') as date
-      from public.withdrawals w left join public.users u on u.id = w.user_id
-     order by (w.status = 'Pending') desc, w.created_at desc limit 300
-  ) x), '[]'::json);
-end $$;
-
-create or replace function public.admin_save_task(p_pin text, p_id text, p_title text, p_url text, p_reward integer, p_seconds integer) returns void
-language plpgsql security definer set search_path = public as $$
-declare tid text;
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  if p_url !~* '^https?://' then raise exception 'URL must start with http:// or https://'; end if;
-  if p_reward < 1 or p_seconds < 5 then raise exception 'Invalid reward or timer'; end if;
-  tid := coalesce(nullif(p_id, ''), 'task-' || substr(md5(random()::text || clock_timestamp()::text), 1, 8));
-  insert into public.tasks (id, title, url, reward, seconds)
-  values (tid, left(trim(p_title), 120), trim(p_url), p_reward, p_seconds)
-  on conflict (id) do update set title = excluded.title, url = excluded.url, reward = excluded.reward, seconds = excluded.seconds;
-end $$;
-
-create or replace function public.admin_delete_task(p_pin text, p_id text) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  delete from public.tasks where id = p_id;
-end $$;
-
-create or replace function public.admin_set_user(p_pin text, p_user_id text, p_balance integer, p_referrals integer) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  if p_balance < 0 or p_referrals < 0 then raise exception 'Values must be zero or more'; end if;
-  update public.users set balance = p_balance, referrals = p_referrals where id = p_user_id;
-end $$;
-
-create or replace function public.admin_set_withdrawal(p_pin text, p_id text, p_status text) returns void
-language plpgsql security definer set search_path = public as $$
-declare w public.withdrawals;
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  if p_status not in ('Approved', 'Rejected') then raise exception 'Invalid status'; end if;
-  select * into w from public.withdrawals where id = p_id for update;
-  if not found then raise exception 'Withdrawal not found'; end if;
-  if w.status <> 'Pending' then raise exception 'Already processed'; end if;
-  update public.withdrawals set status = p_status where id = p_id;
-  if p_status = 'Rejected' then
-    update public.users set balance = balance + w.amount where id = w.user_id;  -- refund
-  end if;
-end $$;
-
-create or replace function public.admin_set_pin(p_pin text, p_new_pin text) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public._admin_ok(p_pin) then raise exception 'Invalid admin PIN'; end if;
-  if p_new_pin !~ '^[0-9]{4,8}$' then raise exception 'PIN must be 4-8 digits'; end if;
-  update public.taskearn_settings set value = p_new_pin where key = 'admin_pin';
-end $$;
-  </script>
-
-  <!-- =========================================================================
-       MAIN APPLICATION SCRIPT
-       ========================================================================= -->
-  <script>
-    // =====================================================================
-    // 1) SUPABASE CONFIG
-    //    Option A (recommended for deployment): paste your values here so every
-    //    visitor connects automatically.
-    //    Option B: leave empty and enter them on the first-run setup screen
-    //    (saved only in this browser).
-    // =====================================================================
-    const SUPABASE_CONFIG = {
-      url: "https://rzjsteaoenibjzqgxqgi.supabase.co",
-      anonKey: "sb_publishable_Z2nvI3YwVGHQftUEs2B6Nw_AdzUwMH2"   // publishable key (safe for frontend; never put a secret key here)
-    };
-
-    // =====================================================================
-    // 2) CONSTANTS & HELPERS
-    // =====================================================================
-    const APP = { bonus: 50, minWd: 500, ptsPerBdt: 10, demoPin: "1234" };
-    const K = { cfg: "te_sb_cfg", skip: "te_sb_skip", uid: "te_uid", sess: "te_sessions", local: "te_local_db_v2", prefs: "te_prefs", ref: "te_ref" };
-
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const fmt = n => Number(n || 0).toLocaleString("en-US");
-    const isHttp = u => /^https?:\/\/[^\s]+$/i.test(u || "");
-    const today = () => new Date().toISOString().slice(0, 10);
-
-    const ls = {
-      get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-      del(k) { try { localStorage.removeItem(k); } catch {} }
-    };
-
-    function initialsAvatar(name) {
-      const ch = (String(name || "U").trim()[0] || "U").toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#10b981"/><text x="50%" y="54%" font-family="Arial" font-size="56" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">${esc(ch)}</text></svg>`;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
-    const avatarOf = u => (u && isHttp(u.avatar)) ? u.avatar : initialsAvatar(u && u.name);
-
-    function fmtMMSS(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-    }
-
-    const TOAST = {
-      success: ["bg-emerald-600 text-white", "fa-circle-check"],
-      error: ["bg-rose-600 text-white", "fa-circle-exclamation"],
-      warning: ["bg-amber-500 text-white", "fa-triangle-exclamation"],
-      info: ["bg-royal-700 text-white", "fa-circle-info"]
-    };
-    function toast(msg, type = "info") {
-      const [cls, icon] = TOAST[type] || TOAST.info;
-      const el = document.createElement("div");
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${cls}`;
-      const i = document.createElement("i"); i.className = "fa-solid " + icon;
-      const s = document.createElement("span"); s.textContent = msg;
-      el.append(i, s);
-      $("toasts").appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(-8px)"; setTimeout(() => el.remove(), 300); }, 3400);
-    }
-
-    async function copyText(text, okMsg = "Copied!") {
-      try {
-        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); toast(okMsg, "success"); return; }
-        throw new Error("fallback");
-      } catch {
-        const t = document.createElement("textarea");
-        t.value = text; t.style.position = "fixed"; t.style.left = "-9999px";
-        document.body.appendChild(t); t.select();
-        try { document.execCommand("copy"); toast(okMsg, "success"); } catch { toast("Unable to copy text.", "error"); }
-        document.body.removeChild(t);
-      }
-    }
-
-    function makeId() {
-      const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let s = ""; const r = new Uint32Array(6); crypto.getRandomValues(r);
-      for (const n of r) s += a[n % a.length];
-      return "USR-" + s;
-    }
-    function makeCode() {
-      const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let s = ""; const r = new Uint32Array(5); crypto.getRandomValues(r);
-      for (const n of r) s += a[n % a.length];
-      return "EARN" + s;
-    }
-    function getUid() { let id = ls.get(K.uid); if (!id) { id = makeId(); ls.set(K.uid, id); } return id; }
-
-    // =====================================================================
-    // 3) DATA LAYER — one interface, two back-ends (local demo / Supabase)
-    // =====================================================================
-    let CFG = null;
-    const cleanUrl = u => String(u || "").trim().replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
-
-    function getCfg() {
-      const u = cleanUrl(SUPABASE_CONFIG.url), k = String(SUPABASE_CONFIG.anonKey || "").trim();
-      if (u && k) return { url: u, key: k, hard: true };
-      const c = ls.get(K.cfg);
-      if (c && c.url && c.key) return { url: cleanUrl(c.url), key: c.key, hard: false };
-      return null;
-    }
-
-    const sbHeaders = (key) => {
-      const h = { apikey: key, "Content-Type": "application/json" };
-      if (String(key).startsWith("eyJ")) h.Authorization = "Bearer " + key;  // legacy JWT keys
-      return h;
-    };
-
-    async function testConnection(url, key) {
-      try {
-        const res = await fetch(url + "/rest/v1/tasks?select=id&limit=1", { headers: sbHeaders(key) });
-        if (res.ok) return { ok: true, msg: "Connected. Database tables found." };
-        let body = {}; try { body = await res.json(); } catch {}
-        if (res.status === 401 || res.status === 403) return { ok: false, code: "auth", msg: "Invalid API key (unauthorized). Check the anon key." };
-        if (res.status === 404 || body.code === "PGRST205" || body.code === "42P01")
-          return { ok: false, code: "schema", msg: "Connected to Supabase, but the tables are missing. Run the SQL setup script first." };
-        return { ok: false, code: "other", msg: body.message || ("Server responded with HTTP " + res.status) };
-      } catch {
-        return { ok: false, code: "network", msg: "Cannot reach the URL. Check the Project URL and your internet connection." };
-      }
-    }
-
-    async function rpc(name, args) {
-      let res;
-      try {
-        res = await fetch(`${CFG.url}/rest/v1/rpc/${name}`, { method: "POST", headers: sbHeaders(CFG.key), body: JSON.stringify(args || {}) });
-      } catch { throw new Error("Network error: cannot reach the database."); }
-      const text = await res.text(); let data = null;
-      try { data = text ? JSON.parse(text) : null; } catch { data = text; }
-      if (!res.ok) throw new Error((data && (data.message || data.hint)) || `Request failed (${res.status})`);
-      return data;
-    }
-
-    // ---------------- LIVE (Supabase) ----------------
-    const liveApi = {
-      register: (id, name, avatar, code, ref) => rpc("register_user", { p_id: id, p_name: name, p_avatar: avatar || null, p_code: code, p_ref: ref || null }),
-      getMe: id => rpc("get_me", { p_user_id: id }),
-      async tasks() {
-        let r; try { r = await fetch(`${CFG.url}/rest/v1/tasks?select=id,title,url,reward,seconds&order=created_at.desc`, { headers: sbHeaders(CFG.key) }); }
-        catch { throw new Error("Network error while loading tasks."); }
-        if (!r.ok) throw new Error("Could not load tasks.");
-        return r.json();
-      },
-      startTask: (uid, tid) => rpc("start_task", { p_user_id: uid, p_task_id: tid }),
-      claimTask: (uid, tid) => rpc("claim_task", { p_user_id: uid, p_task_id: tid }),
-      withdraw: (uid, method, account, amount) => rpc("request_withdrawal", { p_user_id: uid, p_method: method, p_account: account, p_amount: amount }),
-      updateProfile: (uid, name, avatar) => rpc("update_profile", { p_user_id: uid, p_name: name, p_avatar: avatar || "" }),
-      adminVerify: pin => rpc("admin_verify", { p_pin: pin }),
-      adminUsers: pin => rpc("admin_list_users", { p_pin: pin }),
-      adminWithdrawals: pin => rpc("admin_list_withdrawals", { p_pin: pin }),
-      adminSaveTask: (pin, t) => rpc("admin_save_task", { p_pin: pin, p_id: t.id || "", p_title: t.title, p_url: t.url, p_reward: t.reward, p_seconds: t.seconds }),
-      adminDeleteTask: (pin, id) => rpc("admin_delete_task", { p_pin: pin, p_id: id }),
-      adminSetUser: (pin, id, balance, referrals) => rpc("admin_set_user", { p_pin: pin, p_user_id: id, p_balance: balance, p_referrals: referrals }),
-      adminSetWithdrawal: (pin, id, status) => rpc("admin_set_withdrawal", { p_pin: pin, p_id: id, p_status: status }),
-      adminSetPin: (pin, np) => rpc("admin_set_pin", { p_pin: pin, p_new_pin: np })
-    };
-
-    // ---------------- LOCAL (demo, browser only) ----------------
-    function seedLocal() {
-      return {
-        pin: APP.demoPin,
-        users: [
-          { id: "USR-DEMO01", name: "Rahim Uddin", avatar: "", balance: 820, referral_code: "EARNRAHIM", referred_by: null, referrals: 5, referral_bonus: 250, demo: true },
-          { id: "USR-DEMO02", name: "Nusrat Jahan", avatar: "", balance: 430, referral_code: "EARNNUSRA", referred_by: null, referrals: 1, referral_bonus: 50, demo: true }
-        ],
-        tasks: [
-          { id: "task-1", title: "Explore Partner Offer & Stay 15s", url: "https://example.com", reward: 50, seconds: 15 },
-          { id: "task-2", title: "Visit Sponsored Tech Article", url: "https://wikipedia.org", reward: 80, seconds: 20 },
-          { id: "task-3", title: "Check Daily Reward Mission Link", url: "https://google.com", reward: 120, seconds: 25 }
-        ],
-        completions: [], starts: {},
-        withdrawals: [
-          { id: "WD-1001", user_id: "USR-DEMO01", user_name: "Rahim Uddin", method: "bKash", account: "01711111111", amount: 500, status: "Pending", date: today() }
-        ]
-      };
-    }
-
-    const localApi = {
-      db: null,
-      _load() { if (!this.db) { this.db = ls.get(K.local); if (!this.db) { this.db = seedLocal(); this._save(); } } },
-      _save() { ls.set(K.local, this.db); },
-      _u(id) { return this.db.users.find(u => u.id === id); },
-      _pin(p) { this._load(); if (p !== this.db.pin) throw new Error("Invalid admin PIN"); },
-      reset() { this.db = seedLocal(); this._save(); },
-
-      async register(id, name, avatar, code, ref) {
-        this._load();
-        if (!this._u(id)) {
-          const first = !this.db.users.some(u => !u.demo);
-          const rb = (ref && ref !== code && this.db.users.find(u => u.referral_code === ref)) ? ref : null;
-          this.db.users.push({ id, name, avatar: avatar || "", balance: first ? 250 : 0, referral_code: code, referred_by: rb, referrals: first ? 2 : 0, referral_bonus: first ? 100 : 0 });
-          this._save();
-        }
-        return this.getMe(id);
-      },
-      async getMe(id) {
-        this._load(); const u = this._u(id); if (!u) return null;
-        return {
-          user: { id: u.id, name: u.name, avatar: u.avatar, balance: u.balance, referral_code: u.referral_code, referrals: u.referrals, referral_bonus: u.referral_bonus },
-          completed: this.db.completions.filter(c => c.u === id).map(c => c.t),
-          withdrawals: this.db.withdrawals.filter(w => w.user_id === id).map(w => ({ id: w.id, method: w.method, account: w.account, amount: w.amount, status: w.status, date: w.date }))
-        };
-      },
-      async tasks() { this._load(); return this.db.tasks.map(t => ({ ...t })); },
-      async startTask(uid, tid) {
-        this._load();
-        if (!this.db.completions.some(c => c.u === uid && c.t === tid)) { this.db.starts[uid + "|" + tid] = Date.now(); this._save(); }
-      },
-      async claimTask(uid, tid) {
-        this._load();
-        const t = this.db.tasks.find(x => x.id === tid), u = this._u(uid);
-        if (!t || !u) return { verified: false, reason: "Task not found." };
-        if (this.db.completions.some(c => c.u === uid && c.t === tid)) return { verified: false, reason: "You have already claimed this task." };
-        const st = this.db.starts[uid + "|" + tid];
-        if (!st) return { verified: false, reason: "Start the task first." };
-        const el = (Date.now() - st) / 1000;
-        if (el < t.seconds) return { verified: false, reason: `Timer incomplete! Please wait ${Math.ceil(t.seconds - el)}s more.` };
-        this.db.completions.push({ u: uid, t: tid });
-        u.balance += t.reward;
-        delete this.db.starts[uid + "|" + tid];
-        if (u.referred_by && this.db.completions.filter(c => c.u === uid).length === 1) {
-          const r = this.db.users.find(x => x.referral_code === u.referred_by);
-          if (r) { r.balance += APP.bonus; r.referrals += 1; r.referral_bonus += APP.bonus; }
-        }
-        this._save();
-        return { verified: true, reason: "", balance: u.balance };
-      },
-      async withdraw(uid, method, account, amount) {
-        this._load(); const u = this._u(uid);
-        if (!u) return { ok: false, reason: "User not found." };
-        if (!["bKash", "Nagad"].includes(method)) return { ok: false, reason: "Invalid payment method." };
-        if (!/^01[3-9]\d{8}$/.test(account)) return { ok: false, reason: "Invalid account number." };
-        if (!(amount >= APP.minWd)) return { ok: false, reason: "Minimum withdrawal is 500 pts." };
-        if (amount > u.balance) return { ok: false, reason: "Insufficient balance." };
-        u.balance -= amount;
-        const id = "WD-" + Math.floor(1000 + Math.random() * 9000);
-        this.db.withdrawals.unshift({ id, user_id: uid, user_name: u.name, method, account, amount, status: "Pending", date: today() });
-        this._save();
-        return { ok: true, id };
-      },
-      async updateProfile(uid, name, avatar) {
-        this._load(); const u = this._u(uid); if (!u) return;
-        if (name) u.name = name.slice(0, 40);
-        u.avatar = avatar || "";
-        this.db.withdrawals.forEach(w => { if (w.user_id === uid) w.user_name = u.name; });
-        this._save();
-      },
-      async adminVerify(pin) { this._load(); return pin === this.db.pin; },
-      async adminUsers(pin) { this._pin(pin); return this.db.users.map(u => ({ id: u.id, name: u.name, balance: u.balance, referrals: u.referrals, referral_code: u.referral_code })); },
-      async adminWithdrawals(pin) {
-        this._pin(pin);
-        const list = this.db.withdrawals.map(w => ({ ...w }));
-        return list.sort((a, b) => (b.status === "Pending") - (a.status === "Pending"));
-      },
-      async adminSaveTask(pin, t) {
-        this._pin(pin);
-        if (!isHttp(t.url)) throw new Error("URL must start with http:// or https://");
-        if (!(t.reward >= 1) || !(t.seconds >= 5)) throw new Error("Invalid reward or timer");
-        const i = t.id ? this.db.tasks.findIndex(x => x.id === t.id) : -1;
-        if (i > -1) this.db.tasks[i] = { id: t.id, title: t.title, url: t.url, reward: t.reward, seconds: t.seconds };
-        else this.db.tasks.unshift({ id: "task-" + Date.now().toString(36), title: t.title, url: t.url, reward: t.reward, seconds: t.seconds });
-        this._save();
-      },
-      async adminDeleteTask(pin, id) {
-        this._pin(pin);
-        this.db.tasks = this.db.tasks.filter(t => t.id !== id);
-        this.db.completions = this.db.completions.filter(c => c.t !== id);
-        this._save();
-      },
-      async adminSetUser(pin, id, balance, referrals) {
-        this._pin(pin);
-        const u = this._u(id); if (!u) throw new Error("User not found");
-        if (balance < 0 || referrals < 0) throw new Error("Values must be zero or more");
-        u.balance = balance; u.referrals = referrals; this._save();
-      },
-      async adminSetWithdrawal(pin, id, status) {
-        this._pin(pin);
-        const w = this.db.withdrawals.find(x => x.id === id);
-        if (!w) throw new Error("Withdrawal not found");
-        if (w.status !== "Pending") throw new Error("Already processed");
-        w.status = status;
-        if (status === "Rejected") { const u = this._u(w.user_id); if (u) u.balance += w.amount; }
-        this._save();
-      },
-      async adminSetPin(pin, np) {
-        this._pin(pin);
-        if (!/^\d{4,8}$/.test(np)) throw new Error("PIN must be 4-8 digits");
-        this.db.pin = np; this._save();
-      }
-    };
-
-    // =====================================================================
-    // 4) STATE
-    // =====================================================================
-    let api = localApi;
-    let S = { me: { id: "", name: "User", avatar: "", balance: 0, referral_code: "—", referrals: 0, referral_bonus: 0 }, tasks: [], completed: [], withdrawals: [] };
-    let dbStatus = { state: "local", msg: "Demo mode — data is stored only in this browser. Connect Supabase to go live.", code: "" };
-    let sessions = ls.get(K.sess, {});       // { taskId: startMs }
-    let prefs = ls.get(K.prefs, { bgVideo: false });
-    const readyShown = new Set();
-    let tickTimer = null, busy = false;
-
-    let adminPin = null, adminTab = "withdrawals", wdFilter = "Pending", editTaskId = null;
-    let A = { users: [], withdrawals: [] };
-
-    function setStatus(state, msg, code = "") {
-      const defaults = {
-        local: "Demo mode — data is stored only in this browser. Connect Supabase to go live.",
-        live: "Connected to Supabase. Live syncing and server-side verification are active.",
-        checking: "Checking database connection…"
-      };
-      dbStatus = { state, msg: msg || defaults[state] || "", code };
-      updateBadge();
-    }
-
-    function updateBadge() {
-      const b = $("dbBadge");
-      const map = {
-        local: ["DEMO", "bg-amber-400/20 text-amber-200 border-amber-300/30"],
-        live: ["LIVE", "bg-emerald-500/25 text-emerald-200 border-emerald-400/40"],
-        checking: ["...", "bg-blue-400/20 text-blue-100 border-blue-300/30"],
-        error: ["ERROR", "bg-rose-500/25 text-rose-200 border-rose-400/40"]
-      };
-      const [t, c] = map[dbStatus.state] || map.local;
-      b.textContent = t;
-      b.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 " + c;
-    }
-    function badgeClick() { toast(dbStatus.msg, dbStatus.state === "error" ? "error" : dbStatus.state === "live" ? "success" : "info"); }
-
-    // =====================================================================
-    // 5) NAVIGATION (history-based, Android/browser back works)
-    // =====================================================================
-    const TABS = ["home", "refer", "wallet", "profile"];
-    const TITLES = { home: "Tasks", refer: "Refer & Earn", wallet: "Wallet", profile: "Profile", admin: "Admin Panel", setup: "Database Setup" };
-    let current = "home", depth = 0, firstRun = false;
-
-    function show(view) {
-      if (view === "admin" && !adminPin) view = "home";
-      if (current === "admin" && view !== "admin") adminPin = null;   // re-lock when leaving
-      current = view;
-      document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
-      $("view-" + view).classList.remove("hidden");
-      updateChrome();
-      if (view === "setup") renderSetup();
-      if (view === "admin") loadAdmin();
-      window.scrollTo(0, 0);
-    }
-    function go(view) {                       // push a new screen on top (admin, setup)
-      if (view === current) return;
-      depth++; history.pushState({ view, depth }, "");
-      show(view);
-    }
-    function navTab(view) {                   // bottom-nav switching keeps the stack shallow
-      if (view === current) return;
-      if (view === "home") { if (depth > 0) history.back(); else show("home"); return; }
-      if (current === "home") { depth++; history.pushState({ view, depth }, ""); }
-      else history.replaceState({ view, depth }, "");
-      show(view);
-    }
-    function goBack() { if (depth > 0) history.back(); else show("home"); }
-    function goHomeReset() { if (depth > 0) history.go(-depth); else show("home"); }
-    window.addEventListener("popstate", e => {
-      const st = e.state || { view: "home", depth: 0 };
-      depth = st.depth || 0;
-      show(st.view || "home");
-    });
-
-    function updateChrome() {
-      const isTab = TABS.includes(current), home = current === "home";
-      const backVisible = current !== "home" && !(current === "setup" && firstRun);
-      $("backBtn").classList.toggle("hidden", !backVisible);
-      $("backBtn").classList.toggle("flex", backVisible);
-      $("hAvatarWrap").classList.toggle("hidden", !home);
-      $("hRight").classList.toggle("hidden", !isTab);
-      $("hTitle").textContent = home ? S.me.name : TITLES[current];
-      $("hSubText").textContent = home ? "Verified Task Platform" : (isTab ? S.me.name : "TaskEarn Pro");
-      $("bottomNav").classList.toggle("hidden", !isTab);
-      $("shell").classList.toggle("pb-28", isTab);
-      $("shell").classList.toggle("pb-10", !isTab);
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.className = "nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl transition " +
-          (b.dataset.tab === current ? "text-blue-300 bg-royal-600/25 font-semibold" : "text-slate-400 font-medium");
-      });
-    }
-
-    // =====================================================================
-    // 6) LOADING DATA
-    // =====================================================================
-    async function loadAll() {
-      const uid = getUid();
-      const [d, tasks] = await Promise.all([api.getMe(uid), api.tasks()]);
-      if (d) { S.me = d.user; S.completed = d.completed || []; S.withdrawals = d.withdrawals || []; }
-      S.tasks = tasks || [];
-      Object.keys(sessions).forEach(id => { if (S.completed.includes(id) || !S.tasks.some(t => t.id === id)) delete sessions[id]; });
-      ls.set(K.sess, sessions);
-    }
-
-    async function initData() {
-      CFG = getCfg();
-      const uid = getUid();
-      const urlRef = new URLSearchParams(location.search).get("ref");
-      if (urlRef) ls.set(K.ref, urlRef);
-      const ref = ls.get(K.ref);
-
-      if (!CFG) { api = localApi; setStatus("local"); }
-      else {
-        api = liveApi; setStatus("checking"); updateChrome();
-        const t = await testConnection(CFG.url, CFG.key);
-        if (!t.ok) { setStatus("error", t.msg, t.code); S.tasks = []; S.completed = []; S.withdrawals = []; renderAll(); return false; }
-        setStatus("live", t.msg);
-      }
-      try {
-        let d = await api.getMe(uid);
-        if (!d) d = await api.register(uid, "New User", "", makeCode(), ref);
-        await loadAll();
-      } catch (e) { setStatus("error", e.message); }
-      renderAll();
-      if (Object.keys(sessions).length) ensureTick();
-      return true;
-    }
-    async function retryInit() { await initData(); if (current === "setup") renderSetup(); if (current === "admin") renderAdmin(); }
-
-    // =====================================================================
-    // 7) RENDERING — USER SIDE
-    // =====================================================================
-    function renderAll() {
-      $("hAvatar").src = avatarOf(S.me);
-      $("hAvatar").onerror = function () { this.onerror = null; this.src = initialsAvatar(S.me.name); };
-      $("hBalance").innerHTML = `${fmt(S.me.balance)} <span class="text-[10px] font-semibold text-emerald-300">pts</span>`;
-      updateBadge(); updateChrome();
-      renderHome(); renderRefer(); renderWallet(); renderProfile();
-      if (current === "admin") renderAdmin();
-    }
-
-    function renderHome() {
-      const al = $("homeAlert");
-      if (dbStatus.state === "error") {
-        al.innerHTML = `<div class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex gap-3">
-          <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
-          <div class="flex-1"><div class="font-bold">Database problem</div><div class="mt-0.5 opacity-90">${esc(dbStatus.msg)}</div>
-          <button onclick="retryInit()" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 font-semibold">Retry</button></div></div>`;
-      } else al.innerHTML = "";
-      $("statDone").textContent = S.completed.length;
-      $("statAvail").textContent = S.tasks.filter(t => !S.completed.includes(t.id)).length;
-      renderTasks();
-    }
-
-    function renderTasks() {
-      const el = $("tasksList");
-      if (!S.tasks.length) { el.innerHTML = `<div class="app-card rounded-3xl p-8 text-center text-sm text-slate-400">No active tasks available right now. Check back soon!</div>`; return; }
-      el.innerHTML = S.tasks.map(t => {
-        const done = S.completed.includes(t.id), st = sessions[t.id];
-        const rem = st ? Math.max(0, t.seconds - (Date.now() - st) / 1000) : t.seconds;
-        let action;
-        if (done) {
-          action = `<button disabled class="w-full py-3 rounded-2xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed"><i class="fa-solid fa-circle-check"></i> Verified &amp; Claimed</button>`;
-        } else if (st && rem <= 0) {
-          readyShown.add(t.id);
-          action = `<button data-id="${esc(t.id)}" onclick="claimTask(this.dataset.id)" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/25 flex items-center justify-center gap-2 transition active:scale-[0.98]"><i class="fa-solid fa-shield-halved"></i> Verify &amp; Claim +${fmt(t.reward)} pts</button>`;
-        } else if (st) {
-          action = `<button disabled class="w-full py-3 rounded-2xl bg-royal-600/20 text-royal-200 border border-royal-500/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-wait"><i class="fa-solid fa-hourglass-half fa-spin"></i> Verifying… <span data-cd="${esc(t.id)}">${fmtMMSS(rem)}</span></button>
-            <button data-id="${esc(t.id)}" onclick="reopenTask(this.dataset.id)" class="w-full text-[11px] text-slate-400 hover:text-slate-200 underline">Link not opened? Open again</button>`;
-        } else {
-          action = `<button data-id="${esc(t.id)}" onclick="startTask(this.dataset.id)" class="w-full py-3 rounded-2xl bg-royal-700 hover:bg-royal-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-royal-700/30 flex items-center justify-center gap-2 transition active:scale-[0.98]"><i class="fa-solid fa-arrow-up-right-from-square"></i> Start Task (${t.seconds}s)</button>`;
-        }
-        return `<div class="app-card rounded-3xl p-4 sm:p-5 space-y-3 transition">
-          <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1.5 min-w-0">
-              <h4 class="font-bold text-slate-100 text-sm sm:text-base leading-snug break-words">${esc(t.title)}</h4>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-                <span class="inline-flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock text-royal-400"></i> ${t.seconds}s Timer</span>
-                <span class="inline-flex items-center gap-1 bg-royal-600/15 text-royal-300 px-2 py-0.5 rounded-full"><i class="fa-solid fa-link"></i> Required Link</span>
-              </div>
-            </div>
-            <div class="shrink-0 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-2xl px-3 py-1.5 text-center">
-              <div class="text-sm font-extrabold">+${fmt(t.reward)}</div><div class="text-[10px] font-semibold uppercase">pts</div>
-            </div>
-          </div>
-          <div class="space-y-1.5 text-center">${action}</div>
-        </div>`;
-      }).join("");
-    }
-
-    function renderRefer() {
-      const base = location.href.split("#")[0].split("?")[0];
-      $("refCount").textContent = S.me.referrals;
-      $("refBonus").innerHTML = `${fmt(S.me.referral_bonus)} <span class="text-xs font-semibold">pts</span>`;
-      $("refCode").value = S.me.referral_code;
-      $("refLink").value = `${base}?ref=${encodeURIComponent(S.me.referral_code)}`;
-    }
-    async function shareRef() {
-      const url = $("refLink").value;
-      if (navigator.share) { try { await navigator.share({ title: "TaskEarn Pro", text: "Join me on TaskEarn Pro and earn rewards!", url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-      copyText(url, "Referral link copied!");
-    }
-
-    function renderWallet() {
-      $("wBalance").innerHTML = `${fmt(S.me.balance)} <span class="text-base font-semibold text-emerald-300">pts</span>`;
-      $("wBdt").textContent = `≈ ${(S.me.balance / APP.ptsPerBdt).toFixed(2)} BDT`;
-      const box = $("wdHistory");
-      if (!S.withdrawals.length) { box.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No withdrawal requests yet.</p>`; return; }
-      box.innerHTML = S.withdrawals.map(w => `
-        <div class="flex items-center justify-between bg-slate-800/60 border border-slate-700 rounded-2xl p-3 gap-2">
-          <div class="min-w-0">
-            <div class="font-bold text-slate-100 text-xs sm:text-sm truncate">${esc(w.method)} • ${esc(w.account)}</div>
-            <div class="text-[11px] text-slate-400">${esc(w.date)} • ID: ${esc(w.id)}</div>
-          </div>
-          <div class="text-right space-y-1 shrink-0">
-            <div class="font-extrabold text-slate-100 text-sm">${fmt(w.amount)} pts</div>
-            ${statusBadge(w.status)}
-          </div>
-        </div>`).join("");
-    }
-    function statusBadge(s) {
-      const m = { Pending: "bg-amber-500/15 text-amber-300 border-amber-500/30", Approved: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", Rejected: "bg-rose-500/15 text-rose-300 border-rose-500/30" };
-      return `<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${m[s] || m.Pending}">${esc(s)}</span>`;
-    }
-
-    function renderProfile() {
-      $("pAvatar").src = avatarOf(S.me);
-      $("pAvatar").onerror = function () { this.onerror = null; this.src = initialsAvatar(S.me.name); };
-      $("pName").textContent = S.me.name;
-      $("pId").textContent = "ID: " + S.me.id;
-      if (document.activeElement !== $("pNameInput")) $("pNameInput").value = S.me.name;
-      if (document.activeElement !== $("pAvatarInput")) $("pAvatarInput").value = isHttp(S.me.avatar) ? S.me.avatar : "";
-      $("bgToggle").checked = !!prefs.bgVideo;
-    }
-
-    // =====================================================================
-    // 8) TASK FLOW  (Start -> countdown -> server-verified claim)
-    // =====================================================================
-    function openLink(url) { const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch {} } return !!w; }
-
-    async function startTask(id) {
-      const t = S.tasks.find(x => x.id === id);
-      if (!t || S.completed.includes(id) || sessions[id] || busy) return;
-      if (!isHttp(t.url)) return toast("This task has an invalid link.", "error");
-      if (!openLink(t.url)) return toast("Popup blocked! Allow popups for this site, then tap Start again.", "warning");
-      busy = true;
-      try {
-        await api.startTask(S.me.id, id);
-        sessions[id] = Date.now(); ls.set(K.sess, sessions);
-        toast(`Task link opened! Wait ${t.seconds}s to unlock Verify & Claim.`, "info");
-        ensureTick(); renderTasks();
-      } catch (e) { toast(e.message, "error"); }
-      finally { busy = false; }
-    }
-    function reopenTask(id) {
-      const t = S.tasks.find(x => x.id === id);
-      if (t && isHttp(t.url) && !openLink(t.url)) toast("Popup blocked! Allow popups for this site.", "warning");
-    }
-
-    function ensureTick() { if (!tickTimer) tickTimer = setInterval(tick, 500); }
-    function tick() {
-      let pending = false, flipped = false;
-      for (const [id, start] of Object.entries(sessions)) {
-        const t = S.tasks.find(x => x.id === id);
-        if (!t) { delete sessions[id]; continue; }
-        const rem = Math.max(0, t.seconds - (Date.now() - start) / 1000);
-        if (rem > 0) {
-          pending = true;
-          document.querySelectorAll("[data-cd]").forEach(n => { if (n.dataset.cd === id) n.textContent = fmtMMSS(rem); });
-        } else if (!readyShown.has(id)) { readyShown.add(id); flipped = true; }
-      }
-      if (flipped) renderTasks();
-      if (!pending) { clearInterval(tickTimer); tickTimer = null; }
-    }
-
-    async function claimTask(id) {
-      const t = S.tasks.find(x => x.id === id);
-      if (!t || busy) return;
-      if (!sessions[id]) return toast("Tap Start Task and open the link first!", "error");
-      busy = true;
-      try {
-        const r = await api.claimTask(S.me.id, id);
-        if (!r || !r.verified) {
-          const reason = (r && r.reason) || "Verification failed.";
-          if (/start the task first/i.test(reason)) { delete sessions[id]; readyShown.delete(id); ls.set(K.sess, sessions); renderTasks(); }
-          return toast(reason, "error");
-        }
-        delete sessions[id]; readyShown.delete(id); ls.set(K.sess, sessions);
-        await loadAll(); renderAll();
-        toast(`Verified! +${t.reward} pts added to your wallet.`, "success");
-      } catch (e) { toast(e.message, "error"); }
-      finally { busy = false; }
-    }
-
-    // =====================================================================
-    // 9) WALLET & PROFILE ACTIONS
-    // =====================================================================
-    async function handleWithdraw(e) {
-      e.preventDefault(); if (busy) return;
-      const method = document.querySelector('input[name="payMethod"]:checked').value;
-      const account = $("wdAccount").value.trim();
-      const amount = parseInt($("wdAmount").value, 10);
-      if (!/^01[3-9]\d{8}$/.test(account)) return toast("Enter a valid 11-digit mobile number.", "warning");
-      if (!(amount >= APP.minWd)) return toast("Minimum withdrawal is 500 pts.", "warning");
-      if (amount > S.me.balance) return toast("Insufficient balance for this withdrawal.", "error");
-      busy = true;
-      try {
-        const r = await api.withdraw(S.me.id, method, account, amount);
-        if (!r || !r.ok) return toast((r && r.reason) || "Withdrawal failed.", "error");
-        e.target.reset();
-        await loadAll(); renderAll();
-        toast("Withdrawal request submitted successfully!", "success");
-      } catch (err) { toast(err.message, "error"); }
-      finally { busy = false; }
-    }
-
-    async function handleProfileSave(e) {
-      e.preventDefault();
-      const name = $("pNameInput").value.trim();
-      const avatar = $("pAvatarInput").value.trim();
-      if (avatar && !isHttp(avatar)) return toast("Avatar must be a valid http(s) image URL.", "warning");
-      try {
-        await api.updateProfile(S.me.id, name, avatar);
-        await loadAll(); renderAll();
-        toast("Profile updated!", "success");
-      } catch (err) { toast(err.message, "error"); }
-    }
-
-    function toggleBg(on) { prefs.bgVideo = on; ls.set(K.prefs, prefs); applyPrefs(); }
-    function applyPrefs() {
-      const layer = $("bgVideoLayer"), v = $("bgVideo");
-      layer.classList.toggle("hidden", !prefs.bgVideo);
-      if (prefs.bgVideo) {
-        if (!v.getAttribute("src")) v.src = "https://assets.mixkit.co/videos/preview/mixkit-abstract-blue-and-white-waving-lines-41428-large.mp4";
-        v.play().catch(() => {});
-      } else { v.pause(); v.removeAttribute("src"); v.load(); }
-    }
-
-    // =====================================================================
-    // 10) SUPABASE SETUP SCREEN
-    // =====================================================================
-    function statusCardHtml() {
-      const s = dbStatus.state;
-      const m = {
-        local: ["border-amber-500/40 bg-amber-500/10 text-amber-100", "fa-flask text-amber-400", "Database Status: Demo Mode (Local)"],
-        live: ["border-emerald-500/40 bg-emerald-500/10 text-emerald-100", "fa-database text-emerald-400", "Database Status: Connected to Supabase (LIVE)"],
-        checking: ["border-blue-500/40 bg-blue-500/10 text-blue-100", "fa-spinner fa-spin text-blue-400", "Database Status: Checking…"],
-        error: ["border-rose-500/40 bg-rose-500/10 text-rose-100", "fa-circle-exclamation text-rose-400", "Database Status: Connection Problem"]
-      }[s] || [];
-      const host = CFG ? CFG.url.replace(/^https?:\/\//, "") : "";
-      return `<div class="rounded-2xl p-4 border text-xs flex items-start gap-3 ${m[0]}">
-        <i class="fa-solid ${m[1]} text-base mt-0.5"></i>
-        <div class="min-w-0"><div class="font-extrabold text-sm">${m[2]}</div>
-        <p class="mt-1 leading-relaxed opacity-90">${esc(dbStatus.msg)}</p>
-        ${host ? `<p class="mt-1 font-mono opacity-70 truncate">${esc(host)}</p>` : ""}</div></div>`;
-    }
-
-    function renderSetup() {
-      $("setupStatus").innerHTML = statusCardHtml();
-      $("sqlPreview").textContent = $("sqlSource").textContent.trim();
-      const hard = !!(CFG && CFG.hard);
-      if (CFG) { $("sbUrl").value = CFG.url; $("sbKey").value = CFG.key; }
-      $("sbUrl").disabled = hard; $("sbKey").disabled = hard;
-      $("setupHard").classList.toggle("hidden", !hard);
-      $("btnConnect").classList.toggle("hidden", hard);
-      $("btnRetest").classList.toggle("hidden", !CFG);
-      $("btnDisconnect").classList.toggle("hidden", !(CFG && !hard));
-      $("btnDemo").classList.toggle("hidden", hard);
-      $("btnDemo").textContent = firstRun ? "Skip — Continue in Demo Mode" : "Switch to Demo Mode";
-      $("btnDemo").classList.toggle("hidden", hard || !!CFG);
-    }
-
-    function setupResult(r) {
-      const el = $("setupResult");
-      if (!r) { el.innerHTML = ""; return; }
-      const cls = r.checking ? "border-blue-500/40 bg-blue-500/10 text-blue-100" : r.ok ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-100" : "border-rose-500/40 bg-rose-500/10 text-rose-100";
-      const icon = r.checking ? "fa-spinner fa-spin" : r.ok ? "fa-circle-check" : "fa-circle-exclamation";
-      el.innerHTML = `<div class="rounded-2xl border p-3 text-xs flex items-start gap-2.5 ${cls}"><i class="fa-solid ${icon} mt-0.5"></i><span>${esc(r.msg)}</span></div>`;
-    }
-
-    async function connectSupabase() {
-      const url = cleanUrl($("sbUrl").value), key = $("sbKey").value.trim();
-      if (!/^https?:\/\/[^\s/]+/i.test(url)) return setupResult({ ok: false, msg: "Enter a valid Project URL, e.g. https://xxxxxxxx.supabase.co" });
-      if (key.length < 20) return setupResult({ ok: false, msg: "Enter your Supabase anon (public) key." });
-      setupResult({ checking: true, msg: "Testing connection…" });
-      const r = await testConnection(url, key);
-      setupResult(r);
-      if (!r.ok) return;
-      ls.set(K.cfg, { url, key }); ls.del(K.skip);
-      const wasFirst = firstRun; firstRun = false;
-      await initData();
-      toast("Database connected!", "success");
-      if (wasFirst) show("home"); else goHomeReset();
-    }
-
-    async function useDemo() {
-      ls.del(K.cfg); ls.set(K.skip, true);
-      const wasFirst = firstRun; firstRun = false;
-      await initData();
-      toast("Demo mode enabled.", "info");
-      if (wasFirst) show("home"); else goHomeReset();
-    }
-
-    async function disconnectSupabase() {
-      ls.del(K.cfg); ls.set(K.skip, true); CFG = null;
-      setupResult(null); $("sbUrl").value = ""; $("sbKey").value = "";
-      await initData(); renderSetup();
-      toast("Disconnected. Using Demo Mode.", "info");
-    }
-
-    // =====================================================================
-    // 11) ADMIN — PIN GATE
-    // =====================================================================
-    function openPin() { $("pinInput").value = ""; $("pinModal").classList.remove("hidden"); setTimeout(() => $("pinInput").focus(), 80); }
-    function closePin() { $("pinModal").classList.add("hidden"); }
-    async function verifyPin(e) {
-      e.preventDefault();
-      const pin = $("pinInput").value.trim();
-      if (!pin) return;
-      try {
-        const ok = await api.adminVerify(pin);
-        if (!ok) { $("pinInput").value = ""; return toast("Incorrect Admin PIN.", "error"); }
-        adminPin = pin; closePin(); go("admin");
-      } catch (err) { toast(err.message, "error"); }
-    }
-
-    function adminError(e) {
-      if (/invalid admin pin/i.test(e.message)) { adminPin = null; toast("Admin session expired. Enter the PIN again.", "error"); goBack(); }
-      else toast(e.message, "error");
-    }
-
-    async function loadAdmin() {
-      renderAdmin();
-      try {
-        const [u, w] = await Promise.all([api.adminUsers(adminPin), api.adminWithdrawals(adminPin)]);
-        A.users = u || []; A.withdrawals = w || [];
-      } catch (e) { return adminError(e); }
-      if (current === "admin") renderAdmin();
-    }
-
-    // =====================================================================
-    // 12) ADMIN — RENDER
-    // =====================================================================
-    function setAdminTab(t) { adminTab = t; renderAdmin(); }
-    function setWdFilter(f) { wdFilter = f; renderAdmin(); }
-
-    function renderAdmin() {
-      const el = $("adminBody"); if (!el) return;
-      const pend = A.withdrawals.filter(w => w.status === "Pending").length;
-      const tab = (id, label, icon, badge) => `<button onclick="setAdminTab('${id}')" class="flex-1 min-w-[4.5rem] flex flex-col items-center gap-0.5 py-2 rounded-xl text-[11px] font-semibold transition relative ${adminTab === id ? "bg-royal-600 text-white" : "text-slate-400 hover:bg-slate-800"}">
-        <i class="fa-solid ${icon} text-sm"></i>${label}${badge ? `<span class="absolute top-1 right-2 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] leading-4 text-center">${badge}</span>` : ""}</button>`;
-      let body = "";
-      if (adminTab === "withdrawals") body = adminWithdrawalsHtml();
-      else if (adminTab === "tasks") body = adminTasksHtml();
-      else if (adminTab === "users") body = adminUsersHtml();
-      else body = adminSettingsHtml();
-
-      el.innerHTML = `
-        ${statusCardHtml()}
-        <div class="app-card rounded-2xl p-1.5 flex gap-1 overflow-x-auto">
-          ${tab("withdrawals", "Withdrawals", "fa-money-bill-transfer", pend || "")}
-          ${tab("tasks", "Tasks", "fa-list-check", "")}
-          ${tab("users", "Users", "fa-user-gear", "")}
-          ${tab("settings", "Settings", "fa-gear", "")}
-        </div>
-        ${body}`;
-    }
-
-    function adminWithdrawalsHtml() {
-      const list = A.withdrawals.filter(w => wdFilter === "All" || w.status === "Pending");
-      const chip = (f) => `<button onclick="setWdFilter('${f}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border ${wdFilter === f ? "bg-royal-600 border-royal-500 text-white" : "border-slate-700 text-slate-400"}">${f}</button>`;
-      return `<div class="app-card rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h4 class="font-bold text-slate-100 text-sm"><i class="fa-solid fa-money-bill-transfer text-royal-400 mr-1.5"></i>Withdrawal Requests</h4>
-          <div class="flex gap-1.5">${chip("Pending")}${chip("All")}</div>
-        </div>
-        <div class="space-y-2">${list.map(w => `
-          <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-bold text-slate-100 text-sm truncate">${esc(w.user_name || "User")}</div>
-                <div class="text-[11px] text-slate-400 font-mono truncate">${esc(w.user_id)} • ${esc(w.id)}</div>
-              </div>
-              ${statusBadge(w.status)}
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <div class="text-slate-300"><strong>${esc(w.method)}</strong> • ${esc(w.account)}<div class="text-[11px] text-slate-500">${esc(w.date)}</div></div>
-              <div class="text-right"><div class="font-extrabold text-slate-100">${fmt(w.amount)} pts</div><div class="text-[11px] text-emerald-300">${(w.amount / APP.ptsPerBdt).toFixed(2)} BDT</div></div>
-            </div>
-            ${w.status === "Pending" ? `<div class="grid grid-cols-2 gap-2">
-              <button data-id="${esc(w.id)}" data-st="Approved" onclick="adminSetWithdrawal(this)" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Approve</button>
-              <button data-id="${esc(w.id)}" data-st="Rejected" onclick="adminSetWithdrawal(this)" class="py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold">Reject &amp; Refund</button>
-            </div>` : ""}
-          </div>`).join("") || `<p class="text-xs text-slate-500 text-center py-4">${wdFilter === "Pending" ? "No pending requests." : "No withdrawal requests."}</p>`}</div>
-      </div>`;
-    }
-
-    function adminTasksHtml() {
-      const t = editTaskId ? S.tasks.find(x => x.id === editTaskId) : null;
-      return `<form onsubmit="adminSaveTask(event)" id="taskForm" class="app-card rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="font-bold text-slate-100 text-sm"><i class="fa-solid fa-plus-circle text-emerald-400 mr-1.5"></i>${t ? "Edit Task" : "Add New Verified Task"}</h4>
-          ${t ? `<button type="button" onclick="adminCancelEdit()" class="text-xs text-rose-400 font-semibold">Cancel Edit</button>` : ""}
-        </div>
+        <!-- Quick Actions -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="col-span-2"><label class="block text-[11px] font-bold text-slate-400 mb-1">Task Title</label>
-            <input id="atTitle" type="text" required maxlength="120" value="${esc(t ? t.title : "")}" placeholder="e.g., Visit Partner Offer Page" class="field field-sm" /></div>
-          <div class="col-span-2"><label class="block text-[11px] font-bold text-slate-400 mb-1">Destination URL (Required Link)</label>
-            <input id="atUrl" type="url" required value="${esc(t ? t.url : "")}" placeholder="https://example.com/offer" class="field field-sm" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-400 mb-1">Reward Coins (pts)</label>
-            <input id="atReward" type="number" required min="1" value="${t ? t.reward : ""}" placeholder="50" class="field field-sm" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-400 mb-1">Required Timer (Seconds)</label>
-            <input id="atSeconds" type="number" required min="5" value="${t ? t.seconds : ""}" placeholder="15" class="field field-sm" /></div>
-        </div>
-        <button type="submit" class="w-full bg-royal-700 hover:bg-royal-600 text-white font-bold text-sm py-2.5 rounded-xl transition">Save Task</button>
-      </form>
-      <div class="app-card rounded-3xl p-4 space-y-2.5">
-        <h4 class="font-bold text-slate-100 text-sm">Manage Active Tasks (${S.tasks.length})</h4>
-        ${S.tasks.map(x => `
-          <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-700 rounded-xl p-2.5 text-xs">
-            <div class="min-w-0"><div class="font-bold text-slate-100 truncate">${esc(x.title)}</div><div class="text-slate-400 truncate">${fmt(x.reward)} pts • ${x.seconds}s • ${esc(x.url)}</div></div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button data-id="${esc(x.id)}" onclick="adminEditTask(this.dataset.id)" class="px-2.5 py-1.5 rounded-lg bg-royal-600/25 text-royal-200 font-semibold hover:bg-royal-600/40">Edit</button>
-              <button data-id="${esc(x.id)}" onclick="adminDeleteTask(this.dataset.id)" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 font-semibold hover:bg-rose-500/25">Delete</button>
+          <button onclick="switchTab('tasks'); setTaskSubTab('quiz');" class="soft-card p-3.5 flex items-center gap-3 hover:border-blue-200 text-left">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-calculator"></i>
             </div>
-          </div>`).join("") || `<p class="text-xs text-slate-500">No tasks created.</p>`}
-      </div>`;
-    }
-
-    function adminUsersHtml() {
-      return `<div class="app-card rounded-3xl p-4 space-y-3">
-        <h4 class="font-bold text-slate-100 text-sm"><i class="fa-solid fa-user-gear text-royal-400 mr-1.5"></i>User Balance &amp; Referrals (${A.users.length})</h4>
-        ${A.users.map(u => `
-          <div data-card data-id="${esc(u.id)}" class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3 space-y-2.5">
-            <div class="min-w-0"><div class="font-bold text-slate-100 text-sm truncate">${esc(u.name)}${u.id === S.me.id ? ' <span class="text-[10px] text-emerald-300 font-semibold">(you)</span>' : ""}</div>
-              <div class="text-[11px] text-slate-400 font-mono truncate">${esc(u.id)} • ${esc(u.referral_code)}</div></div>
-            <div class="grid grid-cols-2 gap-2">
-              <div><label class="block text-[10px] font-bold text-slate-400 mb-1">Balance (pts)</label><input type="number" min="0" value="${u.balance}" class="ub field field-sm font-bold" /></div>
-              <div><label class="block text-[10px] font-bold text-slate-400 mb-1">Total Referrals</label><input type="number" min="0" value="${u.referrals}" class="ur field field-sm font-bold" /></div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">Math Quiz</p>
+              <p class="text-[10px] text-slate-500">Solve &amp; earn cash</p>
             </div>
-            <button onclick="adminSaveUser(this)" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">Save Changes</button>
-          </div>`).join("") || `<p class="text-xs text-slate-500 text-center py-4">No users yet.</p>`}
-      </div>`;
-    }
+          </button>
 
-    function adminSettingsHtml() {
-      const live = !!CFG;
-      return `<div class="app-card rounded-3xl p-4 space-y-3">
-        <h4 class="font-bold text-slate-100 text-sm"><i class="fa-solid fa-database text-royal-400 mr-1.5"></i>Database</h4>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="retryInit()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold py-2.5 rounded-xl"><i class="fa-solid fa-rotate mr-1"></i> Test Connection</button>
-          <button onclick="go('setup')" class="bg-royal-700 hover:bg-royal-600 text-white text-xs font-semibold py-2.5 rounded-xl"><i class="fa-solid fa-plug mr-1"></i> ${live ? "Change Connection" : "Connect Supabase"}</button>
+          <button onclick="switchTab('tasks'); setTaskSubTab('video');" class="soft-card p-3.5 flex items-center gap-3 hover:border-emerald-200 text-left">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-circle-play"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">Video Ads</p>
+              <p class="text-[10px] text-slate-500"><span id="quick-video-count">0</span>/<span id="quick-video-limit">5</span> daily limit</p>
+            </div>
+          </button>
         </div>
-        ${live ? "" : `<button onclick="adminResetDemo()" class="w-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold py-2.5 rounded-xl">Reset Demo Data</button>`}
+      </section>
+
+      <!-- ==================== TAB 2: TASKS (MATH QUIZ & VIDEO ADS) ==================== -->
+      <section id="tab-tasks" class="tab-pane hidden space-y-4">
+        <div class="bg-slate-100 p-1 rounded-2xl flex gap-1">
+          <button id="subtab-quiz-btn" onclick="setTaskSubTab('quiz')" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-white text-blue-600 shadow-sm transition">
+            <i class="fa-solid fa-brain mr-1"></i> Math Quiz
+          </button>
+          <button id="subtab-video-btn" onclick="setTaskSubTab('video')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 hover:text-slate-900 transition">
+            <i class="fa-solid fa-video mr-1"></i> Video Ads &amp; Tasks
+          </button>
+        </div>
+
+        <!-- Math Quiz Section -->
+        <div id="task-quiz-section" class="soft-card p-4 text-center space-y-4 border-blue-100">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">
+              <i class="fa-solid fa-bolt mr-1"></i> Reward: +৳2
+            </span>
+            <span class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full">
+              <i class="fa-regular fa-clock mr-1"></i> <span id="quiz-timer">15</span>s
+            </span>
+          </div>
+
+          <div class="py-6 bg-slate-50 rounded-2xl border border-slate-100">
+            <p class="text-xs font-medium text-slate-500 mb-1">Select the correct answer</p>
+            <h3 id="quiz-question" class="text-3xl font-black text-slate-900 tracking-wider">12 + 8 = ?</h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-2 gap-2.5"></div>
+
+          <div id="quiz-feedback" class="hidden text-xs font-bold py-2.5 px-3 rounded-xl"></div>
+
+          <button onclick="generateMathQuiz()" class="w-full py-2.5 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Skip / Next Question
+          </button>
+        </div>
+
+        <!-- Video Ads & Tasks Section -->
+        <div id="task-video-section" class="hidden space-y-3">
+          <div class="soft-card p-3.5 bg-gradient-to-r from-emerald-50 to-blue-50 border-emerald-100">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-slate-800">Daily Video Limit</span>
+              <span class="text-xs font-extrabold text-emerald-700">
+                <span id="video-done-count">0</span> / <span id="video-limit-count">5</span>
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-slate-200">
+              <div id="video-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="video-tasks-container" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: WALLET & WITHDRAW ==================== -->
+      <section id="tab-wallet" class="tab-pane hidden space-y-4">
+        <div class="soft-card p-4 bg-gradient-to-br from-slate-900 to-blue-950 text-white">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-300">Available Balance</p>
+              <p class="text-3xl font-black mt-0.5 text-emerald-400">৳<span id="wallet-balance">0.00</span></p>
+            </div>
+            <div class="text-right">
+              <span class="inline-block bg-white/10 border border-white/15 px-2.5 py-1 rounded-full text-[11px] font-bold">
+                Min Withdraw: ৳<span id="wallet-min-withdraw">500</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="soft-card p-4 space-y-3.5">
+          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-money-bill-transfer text-blue-600"></i> Withdraw Funds
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="method-bkash" onclick="selectWithdrawMethod('bKash')" class="py-3 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm flex items-center justify-center gap-2 transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-pink-600"></span> bKash
+            </button>
+            <button type="button" id="method-nagad" onclick="selectWithdrawMethod('Nagad')" class="py-3 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Nagad
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1"><span id="selected-method-label">bKash</span> Account Number</label>
+              <input id="withdraw-phone" type="tel" placeholder="017XXXXXXXX" maxlength="11" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (৳)</label>
+              <input id="withdraw-amount" type="number" placeholder="Minimum 500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-blue-500 focus:outline-none" />
+              <p class="text-[11px] text-rose-500 font-medium mt-1">* Minimum withdrawal is ৳<span id="withdraw-hint-min">500</span>.</p>
+            </div>
+          </div>
+
+          <button onclick="handleWithdrawSubmit()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition active:scale-95">
+            Submit Withdrawal Request
+          </button>
+        </div>
+
+        <div class="soft-card p-4 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Withdrawal History</h3>
+          <div id="withdraw-history-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROFILE ==================== -->
+      <section id="tab-profile" class="tab-pane hidden space-y-4">
+        <div class="soft-card overflow-hidden text-center pb-5">
+          <div id="profile-cover" class="relative h-28 bg-gradient-to-r from-blue-600 to-emerald-500 bg-cover bg-center">
+            <button onclick="openEditProfileModal()" title="Change Cover Photo" class="absolute top-2.5 right-2.5 bg-black/40 hover:bg-black/60 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur flex items-center gap-1 transition">
+              <i class="fa-solid fa-camera"></i> Cover
+            </button>
+          </div>
+
+          <div class="relative -mt-12 inline-block">
+            <img id="profile-avatar" src="https://placehold.co/120x120/2563EB/FFFFFF?text=U" alt="Profile" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover bg-blue-600" />
+            <button onclick="openEditProfileModal()" title="Change Avatar" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-blue-600 text-white border-2 border-white flex items-center justify-center text-[10px] shadow">
+              <i class="fa-solid fa-camera"></i>
+            </button>
+          </div>
+
+          <div class="px-4 mt-2 space-y-1">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+              <i class="fa-solid fa-circle-check"></i> Verified Member
+            </span>
+            <h2 id="profile-name" class="text-lg font-extrabold text-slate-900">Tanvir Ahmed</h2>
+            <p id="profile-contact" class="text-xs text-slate-500">01700-000000 • tanvir@example.com</p>
+            <button onclick="openEditProfileModal()" class="mt-2.5 px-5 py-2 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="soft-card p-3 text-center">
+            <p class="text-[11px] font-medium text-slate-500">User ID</p>
+            <p id="profile-userid" class="text-xs font-extrabold text-slate-900 mt-0.5">EMP1024</p>
+          </div>
+          <div class="soft-card p-3 text-center">
+            <p class="text-[11px] font-medium text-slate-500">Referral Code</p>
+            <p id="profile-refcode" class="text-xs font-extrabold text-blue-600 mt-0.5">REF-1024</p>
+          </div>
+          <div class="soft-card p-3 text-center">
+            <p class="text-[11px] font-medium text-slate-500">Total Quizzes</p>
+            <p id="profile-quiz-count" class="text-xs font-extrabold text-emerald-600 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="soft-card divide-y divide-slate-100 overflow-hidden">
+          <a href="https://drive.google.com/file/d/1Txbzhz-zVO7WxSA7zu7UOwkkk8Vmaopv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-file-zipper"></i></div>
+              <span class="text-sm font-bold text-slate-800">Download App (ZIP)</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </a>
+
+          <button onclick="openCodeModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-link"></i></div>
+              <span class="text-sm font-bold text-slate-800">Smart Link, Start.io &amp; Logs</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
+          <button onclick="openAdminGate()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-lock"></i></div>
+              <div class="text-left">
+                <span class="text-sm font-bold text-slate-800 block leading-tight">Admin Panel (A-Z Control)</span>
+                <span class="text-[10px] text-slate-400">Password protected</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
+          <button onclick="handleLogout()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-rose-50/50 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-right-from-bracket"></i></div>
+              <span class="text-sm font-bold text-rose-600">Log Out</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-rose-300"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PASSWORD-PROTECTED ADMIN PANEL ==================== -->
+      <section id="tab-admin" class="tab-pane hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Admin Panel (A-Z Control)</h2>
+            <p class="text-[11px] text-slate-500">Full control over users, payouts, tasks &amp; lock</p>
+          </div>
+          <button onclick="lockAdmin()" class="px-3 py-1.5 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center gap-1">
+            <i class="fa-solid fa-lock"></i> Lock
+          </button>
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setAdminSubTab('overview')" id="admtab-overview" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-bold shrink-0">Overview</button>
+          <button onclick="setAdminSubTab('withdraws')" id="admtab-withdraws" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">Withdraws</button>
+          <button onclick="setAdminSubTab('tasks')" id="admtab-tasks" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">Tasks</button>
+          <button onclick="setAdminSubTab('users')" id="admtab-users" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">Users</button>
+          <button onclick="setAdminSubTab('settings')" id="admtab-settings" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">Links &amp; Rules</button>
+          <button onclick="setAdminSubTab('security')" id="admtab-security" class="adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">Security Lock</button>
+        </div>
+
+        <!-- 1. Overview -->
+        <div id="adm-panel-overview" class="adm-pane grid grid-cols-2 gap-3">
+          <div class="soft-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Total Users</p>
+            <p id="adm-stat-users" class="text-2xl font-black text-slate-900 mt-0.5">0</p>
+          </div>
+          <div class="soft-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Pending Withdraws</p>
+            <p id="adm-stat-pending" class="text-2xl font-black text-amber-500 mt-0.5">0</p>
+          </div>
+          <div class="soft-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Total Balance Pool</p>
+            <p class="text-2xl font-black text-emerald-600 mt-0.5">৳<span id="adm-stat-balance">0</span></p>
+          </div>
+          <div class="soft-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Active Tasks</p>
+            <p id="adm-stat-tasks" class="text-2xl font-black text-blue-600 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <!-- 2. Withdraws Management -->
+        <div id="adm-panel-withdraws" class="adm-pane hidden soft-card p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">All Withdrawal Requests</h3>
+          <div id="admin-withdraw-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 3. Tasks Management -->
+        <div id="adm-panel-tasks" class="adm-pane hidden soft-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Add / Delete Video Tasks</h3>
+          <input id="new-task-title" type="text" placeholder="Task title (e.g. Video Ad #4)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="new-task-reward" type="number" placeholder="৳ Reward" class="col-span-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="new-task-url" type="text" placeholder="Video / Smart Link URL" class="col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <button onclick="addNewTask()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Add Task</button>
+          <div id="admin-task-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <!-- 4. Users Management -->
+        <div id="adm-panel-users" class="adm-pane hidden soft-card p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">Registered Users &amp; Referrals</h3>
+          <div id="admin-user-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 5. Links & Settings -->
+        <div id="adm-panel-settings" class="adm-pane hidden soft-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">App Rules &amp; Video Smart Link</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Daily Videos</label>
+              <input id="admin-daily-limit" type="number" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Min Withdraw</label>
+              <input id="admin-min-withdraw" type="number" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Refer Bonus</label>
+              <input id="admin-refer-bonus" type="number" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Default Video / Smart Link URL</label>
+            <input id="admin-smart-link" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <button onclick="saveAdminSettings()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Save &amp; Sync to Cloud</button>
+        </div>
+
+        <!-- 6. Security Lock -->
+        <div id="adm-panel-security" class="adm-pane hidden soft-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-blue-600"></i> Change Admin Lock Password
+          </h3>
+          <p class="text-[11px] text-slate-500">Set any custom PIN or password to lock your Admin Panel.</p>
+          <input id="admin-current-pin" type="password" placeholder="Current Admin Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs" />
+          <input id="admin-new-pin" type="password" placeholder="New Admin Password (min 4 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs" />
+          <button onclick="changeAdminPassword()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Update Admin Password</button>
+        </div>
+      </section>
+
+      <!-- BOTTOM 320x50 ADSTERRA BANNER AD SLOT -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-1.5 ad-slot-wrapper">
+        <div id="bottom-adsterra-banner">
+          <script type="text/javascript">
+            atOptions = {
+              'key' : '954742eb2fb21278935a469461dde2d8',
+              'format' : 'iframe',
+              'height' : 50,
+              'width' : 320,
+              'params' : {}
+            };
+          </script>
+          <script type="text/javascript" data-cfasync="false" src="https://bicea.org/22/954742eb2fb21278935a469461dde2d8"></script>
+        </div>
       </div>
-      <form onsubmit="adminChangePin(event)" class="app-card rounded-3xl p-4 space-y-3">
-        <h4 class="font-bold text-slate-100 text-sm"><i class="fa-solid fa-key text-amber-400 mr-1.5"></i>Change Admin PIN</h4>
-        <input id="newPin" type="password" inputmode="numeric" maxlength="8" required placeholder="New PIN (4–8 digits)" autocomplete="off" class="field field-sm" />
-        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2.5 rounded-xl">Update PIN</button>
-      </form>`;
+    </main>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+    <nav class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100 px-3 py-2 flex items-center justify-around">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-0.5 text-blue-600 w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+      <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-circle-play text-lg"></i>
+        <span class="text-[10px] font-bold">Tasks</span>
+      </button>
+      <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-wallet text-lg"></i>
+        <span class="text-[10px] font-bold">Wallet</span>
+      </button>
+      <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-user text-lg"></i>
+        <span class="text-[10px] font-bold">Profile</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Admin Security Lock Modal -->
+    <div id="admin-lock-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] bg-white rounded-3xl p-6 shadow-2xl text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Admin Panel Locked</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Enter password to access A-Z controls</p>
+        </div>
+        <input id="admin-pin-input" type="password" placeholder="Default: admin123" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-center text-sm font-bold tracking-widest focus:bg-white focus:border-blue-500 focus:outline-none" />
+        <div class="flex gap-2">
+          <button onclick="closeAdminGate()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button onclick="unlockAdmin()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Unlock</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[370px] bg-white rounded-3xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">Edit Profile &amp; Photos</h3>
+          <button onclick="closeEditProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
+            <input id="edit-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Phone Number</label>
+            <input id="edit-phone" type="tel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Email</label>
+            <input id="edit-email" type="email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <label class="cursor-pointer p-3 rounded-xl border border-dashed border-blue-300 bg-blue-50/50 text-center hover:bg-blue-50 transition">
+              <i class="fa-solid fa-user-circle text-blue-600 text-lg"></i>
+              <p class="text-[11px] font-bold text-blue-700 mt-1">Upload Avatar</p>
+              <input id="upload-avatar-input" type="file" accept="image/*" class="hidden" onchange="previewAvatarUpload(event)" />
+            </label>
+            <label class="cursor-pointer p-3 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 text-center hover:bg-emerald-50 transition">
+              <i class="fa-solid fa-image text-emerald-600 text-lg"></i>
+              <p class="text-[11px] font-bold text-emerald-700 mt-1">Upload Cover</p>
+              <input id="upload-cover-input" type="file" accept="image/*" class="hidden" onchange="previewCoverUpload(event)" />
+            </label>
+          </div>
+        </div>
+
+        <button onclick="saveProfileEdit()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- Video Ad Simulation Modal (In-App) -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="w-full max-w-[420px] h-[85vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+        <div class="bg-slate-900 text-white px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <div class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 flex items-center gap-1.5 min-w-0 flex-1">
+              <i class="fa-solid fa-lock text-[10px] text-emerald-400 shrink-0"></i>
+              <span id="video-modal-url" class="text-[10px] font-mono text-slate-300 truncate">https://...</span>
+            </div>
+          </div>
+          <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" title="Open in Browser Tab" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shrink-0 transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Tab
+          </a>
+        </div>
+
+        <div class="relative flex-1 bg-slate-100 overflow-hidden">
+          <iframe id="video-modal-iframe" src="about:blank" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+          <div class="absolute bottom-2 left-2 right-2 bg-slate-900/85 backdrop-blur text-white text-[10px] px-3 py-2 rounded-xl flex items-center justify-between gap-2">
+            <span class="truncate">ভিডিও না দেখা গেলে ডানপাশের বাটনে চাপ দিন।</span>
+            <a id="video-modal-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold shrink-0">Open Video</a>
+          </div>
+        </div>
+
+        <div class="p-3.5 bg-white border-t border-slate-100 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="video-modal-title" class="text-slate-900 truncate pr-2">Watching Video Ad...</span>
+            <span class="text-emerald-600 shrink-0">Reward: <span id="video-modal-reward">৳5</span></span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="video-modal-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-1000" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="closeVideoModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
+              Close
+            </button>
+            <button id="claim-reward-btn" onclick="claimVideoReward()" disabled class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed transition flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-clock"></i> Please wait <span id="video-countdown" class="font-black">15</span>s...
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code & Logs Modal -->
+    <div id="code-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[390px] bg-white rounded-3xl p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900"><i class="fa-solid fa-code text-purple-600 mr-1"></i> Ad Config &amp; Task Logs</h3>
+          <button onclick="closeCodeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold text-slate-600">Start.io App ID:</p>
+          <div class="bg-slate-900 text-amber-400 p-2.5 rounded-xl text-[11px] font-mono break-all" id="code-view-startio">211138601</div>
+          <p class="text-[11px] font-bold text-slate-600">Active Video / Smart Link URL:</p>
+          <div class="bg-slate-900 text-emerald-400 p-3 rounded-xl text-[11px] font-mono break-all" id="code-view-smartlink"></div>
+          <p class="text-[11px] font-bold text-slate-600 pt-1">Recent Activity Logs:</p>
+          <div id="activity-logs-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-msg">Success!</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    const START_IO_APP_ID = '211138601';
+    const APP_DOWNLOAD_URL = 'https://drive.google.com/file/d/1Txbzhz-zVO7WxSA7zu7UOwkkk8Vmaopv/view?usp=drivesdk';
+    const ADSTERRA_BANNER_KEY = '954742eb2fb21278935a469461dde2d8';
+
+    const SUPABASE_URL = 'https://ygxyphextytbzsgbuqau.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Xd-JMeEMpqvTtvYQqETziA_DdsYsdyO';
+    const CLOUD_ROW_ID = 'earnmaster_pro_main';
+    const DB_KEY = 'earnmaster_pro_sb_v1';
+
+    const DEFAULT_DB = {
+      adminPassword: 'admin123',
+      currentUserId: null,
+      updatedAt: 0,
+      settings: {
+        dailyVideoLimit: 5,
+        minWithdraw: 500,
+        referBonus: 50,
+        welcomeBonus: 20,
+        smartLink: 'https://www.adsterra.com/smartlink/earnmaster-pro'
+      },
+      users: [
+        {
+          id: 'EMP1024',
+          name: 'Tanvir Ahmed',
+          email: 'tanvir@example.com',
+          phone: '01700000000',
+          password: '123456',
+          refCode: 'REF-1024',
+          referredBy: null,
+          balance: 34.00,
+          totalRefers: 2,
+          referEarning: 100,
+          dailyVideoCount: 1,
+          lastCheckIn: null,
+          quizSolvedCount: 6,
+          avatar: '',
+          cover: ''
+        }
+      ],
+      tasks: [
+        { id: 1, title: 'Video Ad #1 (Start.io / Smart Link)', reward: 5, url: '' },
+        { id: 2, title: 'Video Ad #2 (Start.io / Smart Link)', reward: 5, url: '' },
+        { id: 3, title: 'Featured Video Task', reward: 8, url: '' }
+      ],
+      withdraws: [
+        { id: 101, userId: 'EMP1024', userName: 'Tanvir Ahmed', method: 'bKash', phone: '01711223344', amount: 500, status: 'Approved', date: 'Dec 24' }
+      ],
+      logs: [
+        { id: 1, userId: 'EMP1024', text: 'Solved 6 Math Quizzes (+৳12)', time: 'Today' },
+        { id: 2, userId: 'EMP1024', text: 'Referral bonus earned (+৳100)', time: 'Yesterday' }
+      ]
+    };
+
+    let db = loadLocalDB();
+    let cloudConnected = false;
+    let selectedMethod = 'bKash';
+    let currentQuizAnswer = 0;
+    let quizTimer = null;
+    let videoTimer = null;
+    let activeVideoTask = null;
+    let adminUnlocked = false;
+    let pendingAvatarData = null;
+    let pendingCoverData = null;
+
+    function mergeDB(raw) {
+      const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DB)), raw || {});
+      merged.settings = Object.assign({}, DEFAULT_DB.settings, (raw && raw.settings) || {});
+      merged.users = Array.isArray(raw && raw.users) && raw.users.length ? raw.users : DEFAULT_DB.users;
+      merged.tasks = Array.isArray(raw && raw.tasks) && raw.tasks.length ? raw.tasks : DEFAULT_DB.tasks;
+      merged.withdraws = Array.isArray(raw && raw.withdraws) ? raw.withdraws : DEFAULT_DB.withdraws;
+      merged.logs = Array.isArray(raw && raw.logs) ? raw.logs : DEFAULT_DB.logs;
+      return merged;
     }
 
-    // =====================================================================
-    // 13) ADMIN — ACTIONS
-    // =====================================================================
-    async function adminSetWithdrawal(btn) {
-      if (busy) return; busy = true;
+    function loadLocalDB() {
       try {
-        await api.adminSetWithdrawal(adminPin, btn.dataset.id, btn.dataset.st);
-        toast(`Withdrawal ${btn.dataset.st.toLowerCase()}.`, btn.dataset.st === "Approved" ? "success" : "warning");
-        await loadAdmin(); await loadAll(); renderAll();
-      } catch (e) { adminError(e); } finally { busy = false; }
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return mergeDB(JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
     }
 
-    async function adminSaveTask(e) {
+    function saveLocalDB() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function updateCloudBadge(status, label) {
+      const badge = document.getElementById('cloud-status-badge');
+      const dot = document.getElementById('header-sync-dot');
+      const pill = document.getElementById('dashboard-sync-pill');
+      if (status === 'online') {
+        if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${label || 'Supabase Connected'}`;
+        if (dot) dot.className = 'inline-flex h-2 w-2 rounded-full bg-emerald-500';
+        if (pill) pill.textContent = 'Cloud Synced';
+      } else {
+        if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${label || 'Local Mode (Check SQL/Key)'}`;
+        if (dot) dot.className = 'inline-flex h-2 w-2 rounded-full bg-amber-500';
+        if (pill) pill.textContent = 'Local Cache';
+      }
+    }
+
+    async function pushToCloud() {
+      db.updatedAt = Date.now();
+      saveLocalDB();
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=id`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify([{
+            id: CLOUD_ROW_ID,
+            payload: db,
+            updated_at: new Date(db.updatedAt).toISOString()
+          }])
+        });
+        if (res.ok) {
+          cloudConnected = true;
+          updateCloudBadge('online', 'Supabase Connected');
+        } else {
+          cloudConnected = false;
+          updateCloudBadge('offline', 'Local Mode (Check SQL/Key)');
+        }
+      } catch (e) {
+        cloudConnected = false;
+        updateCloudBadge('offline', 'Offline / Local Mode');
+      }
+    }
+
+    async function syncFromCloud(showMsg = false) {
+      const icon = document.getElementById('sync-icon');
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/app_state?id=eq.${CLOUD_ROW_ID}&select=payload`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length && rows[0].payload) {
+            const remote = mergeDB(rows[0].payload);
+            const keepSession = db.currentUserId;
+            db = remote;
+            if (!db.currentUserId && keepSession) db.currentUserId = keepSession;
+            saveLocalDB();
+            cloudConnected = true;
+            updateCloudBadge('online', 'Supabase Connected');
+            renderAll();
+            if (showMsg) showToast('Synced with Supabase!');
+          } else {
+            await pushToCloud();
+            if (showMsg) showToast('Initialized in Supabase!');
+          }
+        } else {
+          cloudConnected = false;
+          updateCloudBadge('offline', 'Local Mode (Check SQL/Key)');
+          if (showMsg) showToast('Using local cache (check Supabase SQL/key).', 'error');
+        }
+      } catch (e) {
+        cloudConnected = false;
+        updateCloudBadge('offline', 'Offline / Local Mode');
+        if (showMsg) showToast('Offline — showing local data.', 'error');
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
+    }
+
+    function saveDB() {
+      saveLocalDB();
+      pushToCloud();
+    }
+
+    function getCurrentUser() {
+      return db.users.find(u => u.id === db.currentUserId) || null;
+    }
+
+    function addLog(text) {
+      const user = getCurrentUser();
+      if (!user) return;
+      db.logs.unshift({ id: Date.now(), userId: user.id, text, time: 'Just now' });
+      if (db.logs.length > 40) db.logs.pop();
+    }
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').className = type === 'error'
+        ? 'fa-solid fa-circle-exclamation text-rose-400'
+        : 'fa-solid fa-circle-check text-emerald-400';
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // ==================== AUTH ====================
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('signup-form').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'flex-1 py-2.5 text-sm font-bold rounded-xl bg-white text-blue-600 shadow-sm transition'
+        : 'flex-1 py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition';
+      document.getElementById('auth-tab-signup').className = !isLogin
+        ? 'flex-1 py-2.5 text-sm font-bold rounded-xl bg-white text-blue-600 shadow-sm transition'
+        : 'flex-1 py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition';
+    }
+
+    function quickDemoLogin() {
+      db.currentUserId = db.users[0].id;
+      saveDB();
+      document.getElementById('auth-screen').classList.add('hidden');
+      renderAll();
+      generateMathQuiz();
+      showToast('Welcome back, ' + db.users[0].name + '!');
+    }
+
+    function handleLogin(e) {
       e.preventDefault();
-      const t = { id: editTaskId, title: $("atTitle").value.trim(), url: $("atUrl").value.trim(), reward: parseInt($("atReward").value, 10), seconds: parseInt($("atSeconds").value, 10) };
-      if (!isHttp(t.url)) return toast("URL must start with http:// or https://", "warning");
-      if (!(t.reward >= 1) || !(t.seconds >= 5)) return toast("Reward must be ≥ 1 and timer ≥ 5 seconds.", "warning");
-      try {
-        await api.adminSaveTask(adminPin, t);
-        toast(editTaskId ? "Task updated!" : "New task added!", "success");
-        editTaskId = null;
-        S.tasks = await api.tasks();
-        renderAll();
-      } catch (err) { adminError(err); }
-    }
-    function adminEditTask(id) { editTaskId = id; adminTab = "tasks"; renderAdmin(); const f = $("taskForm"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    function adminCancelEdit() { editTaskId = null; renderAdmin(); }
-    async function adminDeleteTask(id) {
-      try {
-        await api.adminDeleteTask(adminPin, id);
-        if (editTaskId === id) editTaskId = null;
-        delete sessions[id]; ls.set(K.sess, sessions);
-        await loadAll(); renderAll(); toast("Task deleted.", "info");
-      } catch (e) { adminError(e); }
-    }
-
-    async function adminSaveUser(btn) {
-      const card = btn.closest("[data-card]"), id = card.dataset.id;
-      const bal = parseInt(card.querySelector(".ub").value, 10), ref = parseInt(card.querySelector(".ur").value, 10);
-      if (isNaN(bal) || bal < 0 || isNaN(ref) || ref < 0) return toast("Enter valid non-negative numbers.", "warning");
-      try {
-        await api.adminSetUser(adminPin, id, bal, ref);
-        toast("User updated!", "success");
-        await loadAdmin();
-        if (id === S.me.id) { await loadAll(); renderAll(); }
-      } catch (e) { adminError(e); }
-    }
-
-    async function adminChangePin(e) {
-      e.preventDefault();
-      const np = $("newPin").value.trim();
-      if (!/^\d{4,8}$/.test(np)) return toast("PIN must be 4–8 digits.", "warning");
-      try { await api.adminSetPin(adminPin, np); adminPin = np; e.target.reset(); toast("Admin PIN updated.", "success"); }
-      catch (err) { adminError(err); }
-    }
-
-    async function adminResetDemo() {
-      localApi.reset(); sessions = {}; ls.set(K.sess, sessions); ls.del(K.uid);
-      adminPin = null; await initData(); toast("Demo data reset.", "info"); goBack();
-    }
-
-    // =====================================================================
-    // 14) BOOT
-    // =====================================================================
-    (async function boot() {
-      history.replaceState({ view: "home", depth: 0 }, "");
-      applyPrefs();
-      $("sqlPreview").textContent = $("sqlSource").textContent.trim();
-      CFG = getCfg();
-      if (!CFG && !ls.get(K.skip)) {          // first run -> database setup screen
-        firstRun = true;
-        setStatus("local", "Not connected yet. Paste your Supabase URL & Anon Key, or continue in Demo Mode.");
-        renderAll();
-        show("setup");
+      const iden = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value;
+      const user = db.users.find(u => (u.email.toLowerCase() === iden || u.phone === iden) && u.password === pass);
+      if (!user) {
+        showToast('Invalid email/phone or password.', 'error');
         return;
       }
-      await initData();
-      show("home");
-    })();
+      db.currentUserId = user.id;
+      saveDB();
+      document.getElementById('auth-screen').classList.add('hidden');
+      renderAll();
+      generateMathQuiz();
+      showToast('Logged in successfully!');
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const refInput = document.getElementById('signup-refcode').value.trim().toUpperCase();
+
+      if (db.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showToast('Email is already registered.', 'error');
+        return;
+      }
+
+      const num = 1025 + db.users.length;
+      const newUser = {
+        id: 'EMP' + num,
+        name, email, phone, password,
+        refCode: 'REF-' + num,
+        referredBy: null,
+        balance: 0,
+        totalRefers: 0,
+        referEarning: 0,
+        dailyVideoCount: 0,
+        lastCheckIn: null,
+        quizSolvedCount: 0,
+        avatar: '',
+        cover: ''
+      };
+
+      if (refInput) {
+        const referrer = db.users.find(u => u.refCode === refInput);
+        if (referrer) {
+          newUser.referredBy = referrer.refCode;
+          newUser.balance += Number(db.settings.welcomeBonus || 20);
+          referrer.totalRefers += 1;
+          const bonus = Number(db.settings.referBonus || 50);
+          referrer.referEarning += bonus;
+          referrer.balance += bonus;
+          db.logs.unshift({ id: Date.now() + 1, userId: referrer.id, text: `${name} joined via your code (+৳${bonus})`, time: 'Just now' });
+          showToast(`Account created! You got ৳${db.settings.welcomeBonus} welcome bonus.`);
+        } else {
+          showToast('Account created (referral code not found).');
+        }
+      } else {
+        showToast('Account created successfully!');
+      }
+
+      db.users.push(newUser);
+      db.currentUserId = newUser.id;
+      saveDB();
+      document.getElementById('auth-screen').classList.add('hidden');
+      renderAll();
+      generateMathQuiz();
+    }
+
+    function handleLogout() {
+      db.currentUserId = null;
+      adminUnlocked = false;
+      saveLocalDB();
+      document.getElementById('auth-screen').classList.remove('hidden');
+      switchTab('home');
+      showToast('Logged out successfully.');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      ['home', 'tasks', 'wallet', 'profile', 'admin'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const nav = document.getElementById(`nav-${t}`);
+        if (nav) {
+          nav.classList.remove('text-blue-600');
+          nav.classList.add('text-slate-400');
+        }
+      });
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      const activeNav = document.getElementById(`nav-${tab}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-blue-600');
+      }
+      document.getElementById('main-content').scrollTop = 0;
+      renderAll();
+    }
+
+    function setTaskSubTab(sub) {
+      const q = document.getElementById('task-quiz-section');
+      const v = document.getElementById('task-video-section');
+      const qb = document.getElementById('subtab-quiz-btn');
+      const vb = document.getElementById('subtab-video-btn');
+      if (sub === 'quiz') {
+        q.classList.remove('hidden'); v.classList.add('hidden');
+        qb.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-white text-blue-600 shadow-sm transition';
+        vb.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
+      } else {
+        q.classList.add('hidden'); v.classList.remove('hidden');
+        vb.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-white text-blue-600 shadow-sm transition';
+        qb.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
+      }
+    }
+
+    // ==================== RENDER ALL ====================
+    function renderAll() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const bal = Number(user.balance).toFixed(2);
+      document.getElementById('header-balance').textContent = bal;
+      document.getElementById('home-balance').textContent = bal;
+      document.getElementById('wallet-balance').textContent = bal;
+      document.getElementById('home-username').textContent = user.name.split(' ')[0];
+
+      document.getElementById('card-total-refers').textContent = user.totalRefers;
+      document.getElementById('card-refer-earning').textContent = user.referEarning;
+      const userLogs = db.logs.filter(l => l.userId === user.id);
+      document.getElementById('card-log-count').textContent = userLogs.length;
+      document.getElementById('card-min-w-badge').textContent = db.settings.minWithdraw;
+      const wPct = Math.min(100, Math.round((user.balance / Math.max(1, db.settings.minWithdraw)) * 100));
+      document.getElementById('home-wallet-bar').style.width = wPct + '%';
+      document.getElementById('home-wallet-pct').textContent = wPct;
+
+      document.getElementById('referral-code-display').textContent = user.refCode;
+      document.getElementById('home-refer-bonus-label').textContent = `৳${db.settings.referBonus}`;
+
+      const today = new Date().toDateString();
+      const cb = document.getElementById('checkin-btn');
+      if (user.lastCheckIn === today) {
+        cb.innerHTML = '<i class="fa-solid fa-check"></i> Checked In Today';
+        cb.className = 'flex-1 bg-white/20 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-not-allowed';
+      } else {
+        cb.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Daily Check-in (+৳5)';
+        cb.className = 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-95';
+      }
+
+      document.getElementById('quick-video-count').textContent = user.dailyVideoCount;
+      document.getElementById('quick-video-limit').textContent = db.settings.dailyVideoLimit;
+      document.getElementById('video-done-count').textContent = user.dailyVideoCount;
+      document.getElementById('video-limit-count').textContent = db.settings.dailyVideoLimit;
+      const vPct = Math.min(100, Math.round((user.dailyVideoCount / Math.max(1, db.settings.dailyVideoLimit)) * 100));
+      document.getElementById('video-progress-bar').style.width = vPct + '%';
+
+      document.getElementById('video-tasks-container').innerHTML = db.tasks.map(t => `
+        <div class="soft-card p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-play"></i></div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${t.title}</p>
+              <p class="text-[11px] font-bold text-emerald-600">+৳${t.reward} Reward</p>
+            </div>
+          </div>
+          <button onclick="startVideoTask(${t.id})" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">Watch</button>
+        </div>
+      `).join('');
+
+      document.getElementById('wallet-min-withdraw').textContent = db.settings.minWithdraw;
+      document.getElementById('withdraw-hint-min').textContent = db.settings.minWithdraw;
+      const myW = db.withdraws.filter(w => w.userId === user.id);
+      document.getElementById('withdraw-history-list').innerHTML = myW.length === 0
+        ? '<p class="text-xs text-slate-400 text-center py-3">No withdrawals yet.</p>'
+        : myW.map(w => {
+          const badge = w.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : w.status === 'Rejected' ? 'bg-rose-50 text-rose-700 border-rose-200'
+            : 'bg-amber-50 text-amber-700 border-amber-200';
+          return `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <p class="text-xs font-bold text-slate-800">${w.method} • ${w.phone}</p>
+                <p class="text-[10px] text-slate-500">${w.date}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-black text-slate-900">৳${w.amount}</p>
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${badge}">${w.status}</span>
+              </div>
+            </div>`;
+        }).join('');
+
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-contact').textContent = `${user.phone} • ${user.email}`;
+      document.getElementById('profile-userid').textContent = user.id;
+      document.getElementById('profile-refcode').textContent = user.refCode;
+      document.getElementById('profile-quiz-count').textContent = user.quizSolvedCount;
+      document.getElementById('profile-avatar').src = user.avatar || `https://placehold.co/120x120/2563EB/FFFFFF?text=${encodeURIComponent(user.name[0] || 'U')}`;
+      const coverEl = document.getElementById('profile-cover');
+      coverEl.style.backgroundImage = user.cover ? `url('${user.cover}')` : '';
+
+      if (adminUnlocked) renderAdmin();
+    }
+
+    // ==================== CORE ACTIONS ====================
+    function handleDailyCheckIn() {
+      const user = getCurrentUser();
+      const today = new Date().toDateString();
+      if (user.lastCheckIn === today) {
+        showToast('You already checked in today!', 'error');
+        return;
+      }
+      user.lastCheckIn = today;
+      user.balance += 5;
+      addLog('Daily Check-in bonus (+৳5)');
+      saveDB(); renderAll();
+      showToast('Daily check-in bonus +৳5 added!');
+    }
+
+    function copyReferralCode() {
+      const user = getCurrentUser();
+      const temp = document.createElement('input');
+      temp.value = user.refCode;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); showToast(`Copied: ${user.refCode}`); } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function generateMathQuiz() {
+      clearInterval(quizTimer);
+      const ops = ['+', '-', '×'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a = Math.floor(Math.random() * 14) + 3;
+      let b = Math.floor(Math.random() * 9) + 2;
+      if (op === '-' && b > a) [a, b] = [b, a];
+      currentQuizAnswer = op === '+' ? a + b : op === '-' ? a - b : a * b;
+      document.getElementById('quiz-question').textContent = `${a} ${op} ${b} = ?`;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      const opts = new Set([currentQuizAnswer]);
+      while (opts.size < 4) {
+        const fake = currentQuizAnswer + Math.floor(Math.random() * 9) - 4;
+        if (fake !== currentQuizAnswer && fake >= 0) opts.add(fake);
+      }
+      document.getElementById('quiz-options').innerHTML = Array.from(opts).sort(() => Math.random() - 0.5).map(val => `
+        <button onclick="checkQuizAnswer(${val})" class="py-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-400 text-lg font-black text-slate-800 transition active:scale-95">${val}</button>
+      `).join('');
+      let left = 15;
+      document.getElementById('quiz-timer').textContent = left;
+      quizTimer = setInterval(() => {
+        left--;
+        document.getElementById('quiz-timer').textContent = left;
+        if (left <= 0) generateMathQuiz();
+      }, 1000);
+    }
+
+    function checkQuizAnswer(val) {
+      clearInterval(quizTimer);
+      const user = getCurrentUser();
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (val === currentQuizAnswer) {
+        fb.className = 'text-xs font-bold py-2.5 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+        fb.textContent = 'Correct! +৳2 added to your wallet.';
+        user.balance += 2;
+        user.quizSolvedCount += 1;
+        addLog('Solved Math Quiz (+৳2)');
+        saveDB(); renderAll();
+        showToast('Correct answer! +৳2');
+      } else {
+        fb.className = 'text-xs font-bold py-2.5 px-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+        fb.textContent = `Wrong! Correct answer was ${currentQuizAnswer}.`;
+      }
+      setTimeout(generateMathQuiz, 1100);
+    }
+
+    // ==================== START.IO CALLBACK (FOR ANDROID APK WEBVIEW) ====================
+    window.onStartIoAdComplete = function() {
+      if (activeVideoTask) {
+        claimVideoReward();
+      } else {
+        showToast('Start.io Video Ad Completed!');
+      }
+    };
+
+    function startVideoTask(id) {
+      const user = getCurrentUser();
+      if (user.dailyVideoCount >= db.settings.dailyVideoLimit) {
+        showToast(`Daily limit of ${db.settings.dailyVideoLimit} videos reached!`, 'error');
+        return;
+      }
+      const task = db.tasks.find(t => t.id === id);
+      if (!task) return;
+
+      activeVideoTask = task;
+
+      // ১. যদি Android WebView APK থেকে চালানো হয়, সরাসরি Start.io Native Rewarded Video চালু করবে
+      if (window.Android && typeof window.Android.showStartIoVideo === 'function') {
+        showToast('Loading Start.io Video Ad...');
+        window.Android.showStartIoVideo(START_IO_APP_ID);
+        return;
+      }
+
+      // ২. যদি সাধারণ ব্রাউজার বা HopWeb-এ চালানো হয়, তবে অ্যাপের ভেতরেই মডালে চলবে
+      const targetUrl = (task.url && task.url.startsWith('http'))
+        ? task.url
+        : (db.settings.smartLink || 'https://www.adsterra.com');
+
+      document.getElementById('video-modal-title').textContent = task.title;
+      document.getElementById('video-modal-reward').textContent = `৳${task.reward}`;
+      document.getElementById('video-modal-url').textContent = targetUrl;
+      document.getElementById('video-modal-external').href = targetUrl;
+      document.getElementById('video-modal-fallback-link').href = targetUrl;
+      document.getElementById('video-modal-iframe').src = targetUrl;
+
+      const claimBtn = document.getElementById('claim-reward-btn');
+      claimBtn.disabled = true;
+      claimBtn.className = 'flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed transition flex items-center justify-center gap-1.5';
+      claimBtn.innerHTML = `<i class="fa-regular fa-clock"></i> Please wait <span id="video-countdown" class="font-black">15</span>s...`;
+
+      document.getElementById('video-modal-bar').style.width = '0%';
+      document.getElementById('video-modal').classList.remove('hidden');
+
+      const duration = 15;
+      let sec = duration;
+      clearInterval(videoTimer);
+      videoTimer = setInterval(() => {
+        sec--;
+        const cd = document.getElementById('video-countdown');
+        if (cd) cd.textContent = sec;
+        document.getElementById('video-modal-bar').style.width = `${((duration - sec) / duration) * 100}%`;
+
+        if (sec <= 0) {
+          clearInterval(videoTimer);
+          claimBtn.disabled = false;
+          claimBtn.className = 'flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer';
+          claimBtn.innerHTML = `<i class="fa-solid fa-gift"></i> Claim +৳${task.reward} Reward`;
+        }
+      }, 1000);
+    }
+
+    function claimVideoReward() {
+      if (!activeVideoTask) return;
+      const user = getCurrentUser();
+      const reward = Number(activeVideoTask.reward);
+      const title = activeVideoTask.title;
+
+      user.dailyVideoCount += 1;
+      user.balance += reward;
+      addLog(`Completed ${title} (+৳${reward})`);
+      saveDB();
+      closeVideoModal();
+      renderAll();
+      showToast(`Task complete! +৳${reward} added to your wallet.`);
+    }
+
+    function closeVideoModal() {
+      clearInterval(videoTimer);
+      activeVideoTask = null;
+      document.getElementById('video-modal-iframe').src = 'about:blank';
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    // ==================== WITHDRAW ====================
+    function selectWithdrawMethod(m) {
+      selectedMethod = m;
+      document.getElementById('selected-method-label').textContent = m;
+      document.getElementById('method-bkash').className = m === 'bKash'
+        ? 'py-3 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm flex items-center justify-center gap-2 transition'
+        : 'py-3 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition';
+      document.getElementById('method-nagad').className = m === 'Nagad'
+        ? 'py-3 px-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 font-bold text-sm flex items-center justify-center gap-2 transition'
+        : 'py-3 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition';
+    }
+
+    function handleWithdrawSubmit() {
+      const user = getCurrentUser();
+      const phone = document.getElementById('withdraw-phone').value.trim();
+      const amount = Number(document.getElementById('withdraw-amount').value);
+      const minW = Number(db.settings.minWithdraw || 500);
+
+      if (phone.length < 11) return showToast('Enter a valid 11-digit number.', 'error');
+      if (!amount || amount < minW) return showToast(`Minimum withdrawal is ৳${minW}.`, 'error');
+      if (amount > user.balance) return showToast('Insufficient balance.', 'error');
+
+      user.balance -= amount;
+      db.withdraws.unshift({
+        id: Date.now(), userId: user.id, userName: user.name,
+        method: selectedMethod, phone, amount, status: 'Pending',
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      });
+      addLog(`Requested ৳${amount} withdrawal (${selectedMethod})`);
+      document.getElementById('withdraw-phone').value = '';
+      document.getElementById('withdraw-amount').value = '';
+      saveDB(); renderAll();
+      showToast('Withdrawal request submitted (Pending)!');
+    }
+
+    // ==================== PROFILE EDIT & UPLOADS ====================
+    function openEditProfileModal() {
+      const user = getCurrentUser();
+      pendingAvatarData = null; pendingCoverData = null;
+      document.getElementById('edit-name').value = user.name;
+      document.getElementById('edit-phone').value = user.phone;
+      document.getElementById('edit-email').value = user.email;
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+    function closeEditProfileModal() { document.getElementById('profile-modal').classList.add('hidden'); }
+    function previewAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { pendingAvatarData = ev.target.result; showToast('Avatar ready! Click Save.'); };
+      reader.readAsDataURL(file);
+    }
+    function previewCoverUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { pendingCoverData = ev.target.result; showToast('Cover photo ready! Click Save.'); };
+      reader.readAsDataURL(file);
+    }
+    function saveProfileEdit() {
+      const user = getCurrentUser();
+      user.name = document.getElementById('edit-name').value.trim() || user.name;
+      user.phone = document.getElementById('edit-phone').value.trim() || user.phone;
+      user.email = document.getElementById('edit-email').value.trim() || user.email;
+      if (pendingAvatarData) user.avatar = pendingAvatarData;
+      if (pendingCoverData) user.cover = pendingCoverData;
+      saveDB(); renderAll(); closeEditProfileModal();
+      showToast('Profile updated & synced!');
+    }
+
+    // ==================== CODE MODAL ====================
+    function openCodeModal() {
+      const user = getCurrentUser();
+      document.getElementById('code-view-startio').textContent = START_IO_APP_ID;
+      document.getElementById('code-view-smartlink').textContent = db.settings.smartLink || 'Not set';
+      const logs = db.logs.filter(l => l.userId === user.id);
+      document.getElementById('activity-logs-list').innerHTML = logs.length === 0
+        ? '<p class="text-xs text-slate-400">No logs yet.</p>'
+        : logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex justify-between text-[11px]"><span class="text-slate-700 font-medium">${l.text}</span><span class="text-slate-400 shrink-0 ml-2">${l.time}</span></div>`).join('');
+      document.getElementById('code-modal').classList.remove('hidden');
+    }
+    function closeCodeModal() { document.getElementById('code-modal').classList.add('hidden'); }
+
+    // ==================== ADMIN LOCK & PANEL ====================
+    function openAdminGate() {
+      if (adminUnlocked) { switchTab('admin'); return; }
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-lock-modal').classList.remove('hidden');
+    }
+    function closeAdminGate() { document.getElementById('admin-lock-modal').classList.add('hidden'); }
+    function unlockAdmin() {
+      const input = document.getElementById('admin-pin-input').value;
+      if (input === db.adminPassword) {
+        adminUnlocked = true;
+        closeAdminGate();
+        switchTab('admin');
+        showToast('Admin Panel Unlocked!');
+      } else {
+        showToast('Wrong Admin password!', 'error');
+      }
+    }
+    function lockAdmin() {
+      adminUnlocked = false;
+      switchTab('profile');
+      showToast('Admin Panel Locked.');
+    }
+
+    function setAdminSubTab(name) {
+      document.querySelectorAll('.adm-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`adm-panel-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.adm-sub-btn').forEach(b => {
+        b.className = 'adm-sub-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0';
+      });
+      document.getElementById(`admtab-${name}`).className = 'adm-sub-btn px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-bold shrink-0';
+    }
+
+    function renderAdmin() {
+      document.getElementById('adm-stat-users').textContent = db.users.length;
+      document.getElementById('adm-stat-pending').textContent = db.withdraws.filter(w => w.status === 'Pending').length;
+      const pool = db.users.reduce((sum, u) => sum + Number(u.balance || 0), 0);
+      document.getElementById('adm-stat-balance').textContent = pool.toFixed(0);
+      document.getElementById('adm-stat-tasks').textContent = db.tasks.length;
+
+      document.getElementById('admin-withdraw-list').innerHTML = db.withdraws.map(w => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${w.userName} • ${w.method}</p>
+              <p class="text-[11px] text-slate-500">${w.phone} • ${w.date}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-black text-blue-600">৳${w.amount}</p>
+              <span class="text-[10px] font-bold text-slate-500">${w.status}</span>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="adminSetWithdraw(${w.id}, 'Approved')" class="flex-1 py-1.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold">Approve</button>
+            <button onclick="adminSetWithdraw(${w.id}, 'Rejected')" class="flex-1 py-1.5 rounded-lg bg-rose-500 text-white text-[10px] font-bold">Reject</button>
+            <button onclick="adminResetWithdraw(${w.id})" class="flex-1 py-1.5 rounded-lg bg-amber-500 text-white text-[10px] font-bold">Reset/Refund</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-task-list').innerHTML = db.tasks.map(t => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="min-w-0 pr-2">
+            <p class="text-xs font-bold truncate">${t.title}</p>
+            <p class="text-[10px] text-emerald-600">৳${t.reward} ${t.url ? '• Custom Link' : '• Uses Smart Link'}</p>
+          </div>
+          <button onclick="deleteTask(${t.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold shrink-0">Delete</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-user-list').innerHTML = db.users.map(u => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-900">${u.name} (${u.id})</p>
+            <p class="text-[10px] text-slate-500">${u.refCode} • Refers: ${u.totalRefers} • Bal: ৳${Number(u.balance).toFixed(0)}</p>
+          </div>
+          <button onclick="adminAddBalance('${u.id}', 50)" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-[10px] font-bold">+৳50</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-daily-limit').value = db.settings.dailyVideoLimit;
+      document.getElementById('admin-min-withdraw').value = db.settings.minWithdraw;
+      document.getElementById('admin-refer-bonus').value = db.settings.referBonus;
+      document.getElementById('admin-smart-link').value = db.settings.smartLink;
+    }
+
+    function adminSetWithdraw(id, status) {
+      const w = db.withdraws.find(x => x.id === id);
+      if (w) { w.status = status; saveDB(); renderAll(); showToast(`Marked as ${status}`); }
+    }
+    function adminResetWithdraw(id) {
+      const w = db.withdraws.find(x => x.id === id);
+      if (!w) return;
+      const u = db.users.find(x => x.id === w.userId);
+      if (u && w.status !== 'Refunded') {
+        u.balance += Number(w.amount);
+        w.status = 'Pending';
+        saveDB(); renderAll();
+        showToast('Reset to Pending & refunded to user balance!');
+      }
+    }
+    function adminAddBalance(userId, amt) {
+      const u = db.users.find(x => x.id === userId);
+      if (u) { u.balance += amt; saveDB(); renderAll(); showToast(`Added ৳${amt} to ${u.name}`); }
+    }
+    function addNewTask() {
+      const title = document.getElementById('new-task-title').value.trim();
+      const reward = Number(document.getElementById('new-task-reward').value) || 5;
+      const url = document.getElementById('new-task-url').value.trim();
+      if (!title) return showToast('Enter task title.', 'error');
+      db.tasks.push({ id: Date.now(), title, reward, url });
+      document.getElementById('new-task-title').value = '';
+      document.getElementById('new-task-url').value = '';
+      saveDB(); renderAll(); showToast('Task added!');
+    }
+    function deleteTask(id) {
+      db.tasks = db.tasks.filter(t => t.id !== id);
+      saveDB(); renderAll(); showToast('Task deleted.');
+    }
+    function saveAdminSettings() {
+      db.settings.dailyVideoLimit = Math.max(1, Number(document.getElementById('admin-daily-limit').value) || 5);
+      db.settings.minWithdraw = Math.max(10, Number(document.getElementById('admin-min-withdraw').value) || 500);
+      db.settings.referBonus = Math.max(1, Number(document.getElementById('admin-refer-bonus').value) || 50);
+      db.settings.smartLink = document.getElementById('admin-smart-link').value.trim();
+      saveDB(); renderAll(); showToast('Settings saved & synced!');
+    }
+    function changeAdminPassword() {
+      const cur = document.getElementById('admin-current-pin').value;
+      const nxt = document.getElementById('admin-new-pin').value.trim();
+      if (cur !== db.adminPassword) return showToast('Current password is wrong!', 'error');
+      if (nxt.length < 4) return showToast('New password must be at least 4 characters.', 'error');
+      db.adminPassword = nxt;
+      document.getElementById('admin-current-pin').value = '';
+      document.getElementById('admin-new-pin').value = '';
+      saveDB(); showToast('Admin password updated!');
+    }
+
+    // ==================== INIT ====================
+    window.onload = async function () {
+      if (getCurrentUser()) {
+        document.getElementById('auth-screen').classList.add('hidden');
+        renderAll();
+        generateMathQuiz();
+      } else {
+        document.getElementById('auth-screen').classList.remove('hidden');
+      }
+      await syncFromCloud(false);
+    };
   </script>
 </body>
 </html>
